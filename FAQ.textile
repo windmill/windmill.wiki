@@ -119,3 +119,18 @@ windmill some more
 [15:44] <mikeal> because there they find a node but simulate an event in the trusted space by position
 [15:45] <mikeal> which means if the event doesn't propogate, or fails for some other reason, there isn't a good way to find out why
 </code></pre>
+
+<b> Q: </b> How do I deal with Apache's authorization dialog?</b>
+<b> A: </b> From the Windmill-dev list:
+
+<code>We work around our basic authentication problems by just using the very
+old http://username:password@url/ syntax to bypass the browser
+authentication dialog.</code>
+
+Another proposed solution was:
+<pre><code>Try adding these 2 lines to the top of your WindmillHttp._request()
+method in windmill/server/proxy.py (this is for the master branch)
+
+import base64
+headers['Authorization']="Basic
+"+base64.b64encode("yourUsername:yourPassword")</code></pre>
