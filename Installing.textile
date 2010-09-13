@@ -102,8 +102,8 @@ h2. MacOSX
 
 h3. Pre Reqs
 
+ * Install git http://git-scm.com/
  * Install xcode: http://developer.apple.com/technology/xcode.html
- * Install subversion: http://subversion.tigris.org/
  * Install easy_install: 
   * Download http://peak.telecommunity.com/dist/ez_setup.py
 <code>sudo python ez_setup.py</code>
@@ -123,8 +123,9 @@ h2. Linux
 
 h3. Pre Reqs
 
- * Install subversion, python and setuptools
-<pre><code>sudo apt-get install subversion
+ * Install python and setuptools
+ * Install git http://git-scm.com/
+<pre><code>
 sudo apt-get install python2.5
 wget http://peak.telecommunity.com/dist/ez_setup.py
 sudo python ez_setup.py
