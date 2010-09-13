@@ -1,1 +1,3 @@
-Welcome to the windmill wiki!
+<ul>
+<li><a href="http://www.getwindmill.com">Windmill Destination Site</a>
+<li><a href="http://trac.getwindmill.com">Windmill Project Page</a>
