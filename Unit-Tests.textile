@@ -1,0 +1,48 @@
+"Current UnitTests":http://github.com/windmill/windmill/tree/master/test/
+
+The windmill unittests are broken up in to a few different sections. Each section requires it's tests to be a run a little differently.
+
+h2. Local Tests
+
+These tests mount the local_tests directory at /windmill-unittests/ in the windmill proxy. This way any html, javascript and css in this directory will be served up like it's coming from any chosen remote domain.
+
+Most of the windmill unittests that require the browser to be up are in here. You can run these tests with functest, nose, or windmill.
+
+<pre><code>$ windmill test=. firefox
+$ nosetests . --wmbrowser=firefox
+$ functest browser=firefox
+</code></pre>
+
+h2. Internet Tests
+
+These tests mount the local_tests directory at /windmill-unittests/ in the windmill proxy. This way any html, javascript and css in this directory will be served up like it's coming from any chosen remote domain.
+
+This directory is exclusively for tests that require domains outside of tutorial.getwindmill.com. 
+
+Test authors should be careful not to rely on sites that are complex or will change often instead tests should focus on verifying that certain domain switching operations are successful.
+
+<pre><code>$ windmill test=. firefox ssl
+$ nosetests . --wmbrowser=firefox --wmssl
+</code></pre>
+
+h2. JavaScript Tests
+
+These are Windmill JavaScript tests that are used to test both the JavaScript test authoring API and the windmill internals that cannot be tested easily without useing JavaScript tests.
+
+These tests must be run with the windmill binary
+
+<code>$ windmill jsdir=. firefox</code>
+
+h2. Python Tests
+
+These are Python tests that do not require a browser. The entire windmill service is started and stopped in the top level setup and teardown but these tests don't require a browser to be active. You must run with functest or nose.
+
+<code>$ nosetests . </code>
+
+h2. Framework Tests
+
+These tests make a series of shell calls to test the external command line interfaces of the windmill binary, nose, functest, and django manage.py.
+
+These tests take a long time to run and currently can only be started with functest.
+
+<code>$ functest browser=firefox</code>
