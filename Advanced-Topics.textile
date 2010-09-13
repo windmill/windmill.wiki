@@ -12,7 +12,7 @@ First you need to copy the profile windmill creates, this has all the options se
 
 From the windmill shell, launch firefox, then run the following;
 
-<code>windmill.settings['MOZILLA_PROFILE_PATH']</code>
+<code>windmill.settings['MOZILLA_PROFILE']</code>
 
 While windmill and firefox are still up, copy this profile to a new location.
 
