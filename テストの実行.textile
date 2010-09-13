@@ -1,155 +1,144 @@
 Windmill 日本語ドキュメント
 
-テストのオーサリング方法やデバッグのスタイルに合ったテスト実行環境を提供するため、Windmill には複数の起動方法が用意されています。
+この章では記述/記録したテスト内容の実行とプレイバックの方法を解説します。
+* 注意: localhost での Safari を使ったテストは未サポートで Python トレースバックが表示されます。
 
-h2. コマンドライン・ユーティリティ
+h2. テストの実行とロード
 
-まずは windmill コマンドラインのヘルプ出力を見てみましょう。
+Windmill においてテストの実行とロードは明確に区別されています。この区別によってテストのデバッグや編集作業がやり易くなっています。
 
-<pre><code>
-windmill web test automation system.
-    windmill "action [option=value] [firefox|ie|safari] [http://www.example.com":/windmill/windmill/-cdelptmxs]
+テストの実行とは、テストのファイルが IDE に送られてきたら即座にその内容を実行することを意味します。一方テストのロードとは、テスト内容がサーバーや IDE に読み込まれるだけで、その内容は実行しない状態です。これがテスト内容を読み込んで編集したいときに役立つわけです。
 
-Available Actions:
-    shell         Enter the windmilll shell environment (modified python shell).
-                  Uses ipython if installed. Exit using ^d
-    run_service   Run the windmill service in foreground. Kill using ^c.
+Windmill プロジェクトで開発、メンテナンスされているすべてのテストオーサリング用ライブラリで、テストの実行とロードは区別されています。Windmill のオープンなアーキテクチャは、サードパーティのライブラリが同様に実行とロードを区別して実装することを可能にしており、またそれを推奨しています。
 
-Available Options:
-    browserdebug :: Enable browser debugging.
-        Python tests will all load in to the server at once. Defaults to False
-    -c, continueonfailure :: Keep the browser running tests after failure. Defaults to False
-    -d, debug :: Turn on debugging.
-    -e, exit :: Exit after all tests have run. Defaults to False
-    extensions= :: The directory containing any windmill javascript extensions.
-    firebug :: Install Full Firebug. Firefox only!
-    jsdir= :: [[JavaScript]] Test Framework :
-        Root directory of [[JavaScript]] tests.
-    jsfilter= :: [[JavaScript]] Test Framework :
-        Filter tests, example; ns:test_login,tests:test_user.
-    jsphase= :: [[JavaScript]] Test Framework :
-        Specify the phases the framework should run example; setup,test,teardown
-    -l, loadtest= :: Run the given test file/dir
-    loglevel= :: Log level command, sets the global logging level.
-    nocompress :: Do not compress windmill javascript files. Defaults to False
-    -p, pdb :: Enable pdb debugging when running python tests. Defaults to False
-    port= :: Set port for windmill to run. Default is 4444.
-    -t, test= :: Run the given test file/dir
-    ssl :: Enable SSL support. 
-    chrome :: Start the Chrome browser. Windows Only. Defaults to False
-    -m, firefox :: Start the firefox browser. Defaults to False
-    -x, ie :: Start the internet explorer browser. Windows Only. Defaults to False
-    -s, safari :: Start the Safari browser. Defaults to False
-    usecode :: Use the code module rather than ipython. Defaults to False
-</code></pre>
+h3. コマンドラインからの Python テストの実行
 
-h3. アクション
-*Available Actions(利用可能なアクション)* とは Windmill 起動の際に選択可能な環境を意味しています。
-
-_shell_ は Windmillを起動後、そのコントロール操作が可能な Python シェルを起動します。このシェルのローカルスコープには、デバッグやテストの実行に便利な数々のオブジェクトや関数が予め組込まれています。
-
-_run_service_ は単純に Windmill をフォアグラウンドで起動、終了シグナルを受信するまでそのまま動き続けます。この環境は連続的な処理を行うためのもので、デバッグの必要がなく単純にテストを実行する場合に適しています。
-
-_wx_ 環境はサービスの制御用に wxPython のGUIアプリケーションを起動します。この GUI はまだ開発初期段階で、いくつかの機能制限やまだ荒削りな面がありますが、将来的にはこの環境を Windmill のデフォルトとする予定です。
-
-h3. オプション
-
-h3. ブラウザと URL
-
-Windmill は起動時に引数で使用するブラウザを指定することができます。ただしシェル にはブラウザを起動するためのコマンドが別途用意されているため、ブラウザの指定はシェル以外のアクションを使う場合必須で、シェルを使う場合はオプション扱いとなっています。
-
-またコマンドライン引数には、テストを開始する URL も指定できるようになっています。URL を省略して起動することも可能ですが、指定した方がよりスムーズに作業を行えることでしょう。(クロスドメインのテストについても後で記述する予定)
+Windmill は起動の際、テストのオプションを指定できるようになっています。オプションによって特定のテストだけを実行することが可能であり、ファイルまたはディレクトリを指定します(ディレクトリを指定する場合は Python のモジュールとなっている必要があります。詳細は後述します)。
 
 <pre><code>
-windmill firefox http://www.example.com
+windmill firefox test=mytest.py
 </code></pre>
 
-h2. シェル環境
-
-では Windmill シェルを起動してみましょう。
+テストをロードする場合は次のようにします。
 
 <pre><code>
-windmill shell http://www.example.com
+windmill firefox loadtest=mytest.py
 </code></pre>
 
-* *ipython* について
-   * Python プログラミング経験のない方は ipython をインストールして使うことを強くお勧めします。ipython が提供するオブジェクトのイントロスペクション機能とコマンド履歴機能が、操作環境を快適にしてくれるはずです。私たちは Windmill を*誰もが*操作やデバッグをできる限り簡単にできるようにシェル環境を作成していますが、ipython を使うとそれがさらに分かりやすくなります。
-   * ipython がインストールされていると、Windmill は _code'' モジュールを使う Python 標準シェルの代わりに ipython を起動します。逆に ipython を使わずに標準シェルを起動したいときは ''usecode_ オプションを指定します。
-   * コンパイル済みのバイナリには ipython を同梱する予定です。
-   * このセクションの以降の記述は、ipython の利用が前提になっています。
+これらのオプションはディレクトリを指定することも可能で、その場合ディレクトリは Python モジュールとして構成されていなければなりません。
 
-シェル環境の説明に戻りましょう。
 
-シェルが起動するとまず、一風変わったプロンプトの表示に気付くはずです。
+h3. シェルからの Python テストの実行とロード
+
+以下のメソッドは単一のファイルまたはディレクトリを引数に受け取り、その内容を実行するものです。ディレクトリの指定は絶対パス、相対パスの何れでもかまいません。
+
+実行
+<pre><code>
+run_test('mytest.py')
+</code></pre>
+絶対パス指定による実行
+<pre><code>
+run_test('/path/to/test/dir')
+</code></pre>
+ロード
+<pre><code>
+load_test('mytest.py')
+</code></pre>
+絶対パス指定によるロード
+<pre><code>
+load_test('/path/to/test/dir')
+</code></pre>
+
+h3. コマンドライン
+
+テスト実行の例: <code> windmill firefox test=/path/to/tests/ http://www.example.com </code>
+
+テストロードの例: <code> windmill firefox loadtest=/path/to/tests/ http://www.example.com </code>
+テストファイルの構成
+
+テストに当たり複数のディレクトリ/モジュールを使用する場合、それらのディレクトリ/モジュールと一緒に配置しなければなりません。またそれらのディレクトリには !__init!__.py という名前のファイルを配置しておく必要があります。このファイル自体は空のファイルでかまいません。
 
 <pre><code>
-In [1]:
+touch __init__.py
 </code></pre>
 
-シェル環境では Windmill が提供するすべての _オブジェクト_ を利用することができます。シェルで *dir()* を実行すると、オブジェクトの一覧が表示されます。
+h3. Python テストでの setup/teardown およびテストの依存管理
+
+setup/teardown の処理は functest(nose からテストを起動する場合は nose)が行います。この項では簡単な setup/teardown と依存性の定義について学びます。
+
+次のようなシナリオを想定しましょう。あなたはサイトの3ページ(page1.html, page2.html, page3.html)に跨がる30個のテストを実行しようとしています。2ページ目、3ページ目はログインを必要としますが、1ページ目はログインを必要としません。この場合、テストのディレクトリ階層は次のようになります。
 
 <pre><code>
-#!python
- [
-... 
- 'clear_queue',
- 'frame',
- 'help',
- 'httpd',
- 'httpd_thread',
- 'jsonrpc_client',
- 'load_test',
- 'logger',
- 'logging',
- 'os',
- 'run_test',
- 'show_queue',
- 'sleep',
- 'start_firefox',
- 'start_ie',
- 'start_safari',
- 'sys',
- 'windmill',
- 'xmlrpc_client']
+test_mysite/
+           /__init__.py ( Defines any overall setup/teardown for the entire test run)
+           /test_page1/
+           /test_page1/__init__.py
+           /test_page1/test1.py .... test10.py
+           /test_logged_in/
+           /test_logged_in/__init__.py (このファイルにログインを行う setup_module() とログアウトを行う teardown_module() を定義)
+           /test_logged_in/test_page2/
+           /test_logged_in/test_page2/__init__.py
+           /test_logged_in/test_page2/test11.py ... test20.py
+           /test_logged_in/test_page3/
+           /test_logged_in/test_page3/__init__.py
+           /test_logged_in/test_page3/test21.py ... test30.py
+</code></pre>
+上記はモジュールの階層をテストの依存関係として定義した簡単な例です。
+
+たとえば test11.py を実行/ロードする場合、コレクターはモジュールの階層を辿り、そのルートを探し出します。そして test11.py を実行する前に、その上位階層にあるすべての setup_module を実行します。
+
+h4. !__init!__.py の詳細 ::
+
+このファイルは setup/teardown 機能のコアとなるものであり、その動作の仕組みをよく理解しておく必要があります。
+
+例:
+
+<pre><code> 
+def setup_module(module):
+    client = [[WindmillTestClient]](__name__)
+
+    client.waits.forElement(id=u'email', timeout=u'30000')
+    client.click(id=u'email')
+    client.type(text=functest.registry['email'], id=u'email')
+    client.waits.forElement(id=u'pass', timeout=u'30000')  
+    client.type(text=functest.registry['password'], id=u'pass')
+    client.click(value=u"Login")
+    client.waits.for[[PageLoad]](timeout=u'60000') 
+
+
+def teardown_module(module):
+    client = [[WindmillTestClient]](__name__)
+    client.waits.forElement(link=u'Home', timeout=u'100000')
+    client.click(link=u'Home')
+    client.waits.for[[PageLoad]](timeout=u'100000')
+    client.waits.forElement(timeout=u'100000', id=u'q')
+    client.waits.forElement(link=u'Logout', timeout=u'100000')
+    client.click(link=u'Logout')
 </code></pre>
 
-これらのオブジェクトの大半は単純な呼び出しが可能な関数です。オブジェクトに関してさらに情報を得たいときは、そのオブジェクト名の最後に *?* を付けて入力してください。すると ipython がオブジェクトを調べて詳しい情報を表示します。
+h2. Nose からのテスト実行
+
+バージョン 1.1 から Windmill には nose プラグインが同梱されています。次のように実行すると nose 用の Windmill コマンドが表示されます。
 
 <pre><code>
-In [2]: start_firefox?
-Type:           function
-Base Class:     <type 'function'>
-String Form:    <function start_firefox at 0x172ed30>
-Namespace:      Interactive
-File:           /Users/mikeal/Documents/projects/windmill/trunk/windmill/bin/shell_objects.py
-Definition:     start_firefox()
-Docstring:
-    Start the Firefox web browser configured for windmill
-Class Docstring:
-    function(code, globals"name[, argdefs[, closure]]":/windmill/windmill/,)
-    
-    Create a function object from a code object and a dictionary.
-    The optional name string overrides the name from the code object.
-    The optional argdefs tuple specifies the default argument values.
-    The optional closure tuple supplies the bindings for free variables.
-Constructor Docstring:
-    x.__init__(...) initializes x; see x.__class__.__doc__ for signature
-Callable:       Yes
-Call def:       Calling definition not available.Call docstring:
-    x.__call__(...) <==> x(...)
+nosetests --help
 </code></pre>
 
-この関数を使って firefox を起動するには次のようにします。
+nose からテストを実行する方法は functest の場合とよく似ています。ベースとなるテストモジュールの冒頭に次の import 文を記述してください。
 
 <pre><code>
-In [3]: start_firefox()
+from windmill.authoring import setup_module, teardown_module 
+</code></pre>
+コマンドラインから次のように実行すると、nose を使ったテストが実行されるようになります。
+
+<pre><code>
+nosetests --wmbrowser firefox --wmtesturl http://www.google.com
 </code></pre>
 
-h2. wxWindmill の利用
+h2. [[JavaScript]] テストの実行
 
-"wxWindmill Wiki Page":/windmill/windmill/wiki:wxWindmill
+[[JavaScript]] テストを実行する場合、以下の何れかの方法を使います。
 
+シェルから実行: <code> run_js_tests('dir/to/js/tests') </code>
 
-* "紹介ビデオを見る":http://www.getwindmill.com/features/windmill-introduction-video
-* "よくある質問":http://www.getwindmill.com/documentation/faq
-* Type 'windmill firefox' in your terminal
+コマンドラインから実行: <code> windmill firefox jsdir=./js/test/dir </code> 
