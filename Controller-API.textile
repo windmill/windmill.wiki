@@ -100,10 +100,8 @@ Is the "Import list" link now visible?
 h2. windmill.controller.commands
 
 <b>windmill.controller.commands.getPageText</b>
-
 Used for getting the HTML of the testing page.
-
-<code>{"method": "commands.getPageText", "params": {}}</code>
+<code>client.commands.getPageText()</code>
 
 <b>windmill.controller.commands.setOptions</b>
 
