@@ -1,0 +1,245 @@
+Every test authoring library and markup implements the Windmill Controller API. This API is used to simulate browser interactions, asserting elements and text exist, conditionally wait for elements to appear, and to store dynamic values for use in later tests.
+
+h3. Locators
+
+Most of the controller API can take any of the <b>locator</b> keyword params. A locator tells windmill how to lookup a node to simulate a browser action on.
+
+<b> The available locators are: </b>
+
+|_. locator |_. description |
+| <b>id</b> | The element id. |
+| <b>link</b> | The text representing the link. | 
+| <b>name</b> | The display name of the node. | 
+| <b>jquery</b> | A jQuery selector, see http://jquery.com | 
+| <b>xpath</b> | An XPath expression that should return a single node. | 
+| <b>classname</b> | Access an element via the HTMLCollection returned by document.getElementsByClassName, defaults to the first element but you can specify another, ex. 'myclass,4' | 
+| <b>tagname</b> | Access an element via the HTMLCollection returned by document.getElementsByTagName, defaults to the first element but you can specify another, ex. 'div,5' | 
+| <b>jsid</b> | A javascript expression that after evaluated returns an element DOM ID. | 
+
+
+ * JSID Note: If you don't specify a scope by including windmill.testWindow, or _w, this will assume you would like the window scope prepended. If you do specify the scope, this will directly evaluate the JavaScript you passed. This was done this way so that if you want to keep things clean, you can just pass the path within the test window. If you would like to prepend or append text to the ID that is returned you will want to specify the test window and include valid JavaScript to be evaluated to return the ID you wanted.
+
+<pre><code>Ex. {"method":"click", "params":{"jsid":"document.variable.id"}}
+(Appends the scope for you, becomes _w.document.variable.id)
+
+Ex. {"method":"click", "params":{"jsid":"'mystring'+_w.document.variable.id"}}
+</code></pre>
+
+h3. Available Methods
+
+|_. method |_. parameters |_. description |
+| open | "url" | open a given url for testing |
+| click | "all locators" | click on the given node |
+| doubleClick | "all locators" | double click on a given node |
+
+
+<b>open</b>
+|  Parameters |  | 
+|  ''url'' |  Open a given url for testing | 
+----
+<b>click</b>
+|  Parameters |  | 
+|  ''All Locators'' |   Click on the given node | 
+<b>doubleClick</b>
+|  Parameters |  | 
+|  ''All Locators'' |   Double click on a given node | 
+<b>select</b>
+|  Parameters |  | 
+|  ''All Locators'' & ('option', 'val' or 'index') |   Select an option from a given drop down or list, 'option' corresponds to innerHTML, and 'val' to the value property, and 'index' is the index of the options array | 
+<b>mouseDown</b>
+|  Parameters |  | 
+|  ''All Locators'' |   Fire the mousedown event on a given node | 
+<b>mouseUp</b>
+|  Parameters |  | 
+|  ''All Locators'' |   Fire the mouseup event on a given node | 
+<b>mouseOver</b>
+|  Parameters |  | 
+|  ''All Locators'' |   Fire the mouseover event on a given node | 
+<b>mouseOut</b>
+|  Parameters |  | 
+|  ''All Locators'' |   Fire the mouseout event on a given node | 
+<b>mouseMoveTo</b>
+|  Parameters |  | 
+|  ''coords'' |   Move the mouse from it's current location to a new set of coordinates. ex. (100,200) | 
+<b>mouseMove</b>
+|  Parameters |  | 
+|  ''coords'' |    Move the mouse from one (x,y) coordinate to another (x,y) coordinate,  ex. '(startx,starty),(endx,endy)'| 
+----
+<b>dragDropElem</b>
+|  Parameters |  | 
+|  ''All Locators'', ''pixels'' |   Moves a DOM element on the page by a specified offset. Format; (number of x pixels, number of y pixels), ex. (100,30)| 
+<b>dragDropAbs</b>
+|  Parameters |  | 
+|  ''All Locators'', ''coords'' |   Uses absolute coordinates to click an element, and move it from one set of coords to another. Format; ex. '(100,100),(300,350)'| 
+<b>dragDropElemToElem</b>
+|  Parameters |  | 
+|  ''All Locators'', ''All Locators'' |   Moves one element to another element handling all of the coordinate calculation for you.| 
+<b>reWriteAlert</b>
+|  Parameters |  | 
+|  ''None'' |    Override the window.alert function to send the alert content to the output tab.| 
+<b>check</b>
+|  Parameters |  | 
+|  ''All Locators'' |  Toggle a given checkbox. | 
+<b>radio</b>
+|  Parameters |  | 
+|  ''All Locators'' |   Select a given radio button | 
+----
+<b>type</b>
+|  Parameters |  | 
+|  ''All Locators'' |   Enter data into any form text input field | 
+<b>keyPress</b>
+|  Parameters |  | 
+|  ''All Locators'', Options comma delimited string |  keySequence, canBubble, controlKeyDown, altKeyDown, shiftKeyDown, metaKeyDown (ex. a,true,false,false,false,false) | 
+<b>keyDown</b>
+|  Parameters |  | 
+|  ''All Locators'', Options comma delimited string |  keySequence, canBubble, controlKeyDown, altKeyDown, shiftKeyDown, metaKeyDown (ex. a,true,false,false,false,false) | 
+<b>keyUp</b>
+|  Parameters |  | 
+|  ''All Locators'', Options comma delimited string |  keySequence, canBubble, controlKeyDown, altKeyDown, shiftKeyDown, metaKeyDown (ex. a,true,false,false,false,false) | 
+----
+<b>storeURL</b>
+|  Parameters |  | 
+|  ''link'' |   Store a URL in the Javascript variable registry to access later with the provided variable {$linktext}, ex. link "Go Home" becomes variable {$Go Home} | 
+ * See [http://trac.getwindmill.com/wiki/BookChapter-4-WritingTests#JavascriptVariableRegistry Javascript Variable Registry]  for more details.
+<b>storeVarFromJS</b>
+|  Parameters |  | 
+|  ''options'' |   Options is a pipe delimited string with two parts,  example string: 'test|window.location.href', this will store a variable named {$test} with the testing windows url| 
+ * You can then access from any future test by simply putting the string {$test} in the options. Example of that: {method:"open", params: {url:"{$test}"}}. 
+<b>storeVarFromLocAttrib</b>
+|  Parameters |  | 
+|  "All Locators", ''options'' |  Options is a pipe delimited string with two parts,  example string: 'test|innerHTML', this will store a variable named {$test} with the contents of the innerHTML attribute of the element you passed. | 
+ * You can then access from any future test by simply putting the string {$test} in the options. 
+----
+<b>execJS</b>
+|  Parameters |  | 
+|  ''js'' |  A JavaScript string to be executed against the testing window. | 
+<b>execIDEJS</b>
+|  Parameters |  | 
+|  ''js'' |  A JavaScript string to be executed in the IDE window, usually used for accessing the registry. | 
+----
+<b>waits.sleep</b>
+|  Parameters |  | 
+|  ''milliseconds'' |  Make the browser sleep for a given number of seconds | 
+<b>waits.forElement</b>
+|  Parameters |  | 
+|  ''timeout'' |  Waits for a DOM element to exist, or times out | 
+<b>waits.forElementProperty</b>
+|  Parameters |  | 
+|  ''locator", "option" |  Waits for both access to the node, and the property. "option" is a pipe delimited string ie. attribute|value optional timeout, attribute|value|timeout  | 
+<b>waits.forPageLoad</b>
+|  Parameters |  | 
+|  ''timeout'' |  Waits for a new page to load in the testing window | 
+<b>waits.forJS</b>
+|  Parameters |  | 
+|  ''js'' |  Waits for the result of the eval'd string of !JavaScript code to return true | 
+<b>waits.forNotTitle</b>
+|  Parameters |  | 
+|  "title", ''timeout'' |  Waits for the testing window to NOT have the provided title. | 
+
+h2. Usage Examples
+
+Click a link that's of class foo & has an attribute bar, whose value matches baz.
+<code>client.click(jquery=u'("a.foo[bar*=\'baz\']")[0]')</code>
+Find the last form with class foo. within it, find a button that matches regex bar.
+<code>client.click(jquery=u'("form.foo:last button[name=\'bar\']")[0]')</code>
+Select a node that :contains specific text
+<code>click.click(jquery=u'("div.fbs-li-name:contains(\'%s\')")[0]' % value)</code>
+Select the :visible node (where there are similar nodes that aren't visible)
+<code>client.type(text=topic_name, jquery=u'("input.adddatameta-input:visible")[0]') </code>
+Select one node, then go to a child of it
+<code>#find a div whose fb__pid matches foo. Within it go to a node of any type with classes bar and baz.
+   client.click(jquery=u'("div[fb__pid*=\'%s\'] .prop-edit-menu-title.popup-trigger")[0]' % property)
+</code>   
+Select one node, go up to a parent of a certain type, and within that parent, select a given element.
+<code>client.click(jquery=u'("input[value=\'%s\']").parents("tr").find(".row-remove")[0]' % link)
+</code>
+Is the "Import list" link now visible?
+<code>client.asserts.assertNode(jquery=u'("div[fb__pid*=\'%s\'] .import-link:visible")[0]' % property)</code>
+
+----
+h2. windmill.controller.commands
+
+<b>windmill.controller.commands.getPageText</b>
+
+Used for getting the HTML of the testing page.
+
+<code>{"method": "commands.getPageText", "params": {}}</code>
+
+<b>windmill.controller.commands.setOptions</b>
+
+Used for setting properties without requiring the Windmill UI
+
+When there is an error, stop running the tests: true / false
+<code>{"method": "commands.setOptions", "params": {"stopOnFailure" : false}}</code>
+
+<b>windmill.controller.commands.getControllerMethods</b>
+
+This returns all of the available methods in the controller and its objects.
+<code>{"method": "commands.getControllerMethods", "params": {}}</code>
+
+----
+    * Note that each of these have a dynamically created inverse available, ex. asserts.assertText becomes asserts.assertNotText.
+    * If you are working in the IDE you can add these by inserting a new action and then selection one of the assert functions from the drop down.
+
+<b>asserts.assertText</b>
+|  Parameters |  | 
+|  "All Locators", ''validator'' |  Validates the existence of text in a provided DOM node | 
+<b>asserts. assertNode</b>
+|  Parameters |  | 
+|  "All Locators" |  Asserts that a node exists in the DOM in the testing window | 
+<b>asserts. assertValue</b>
+|  Parameters |  | 
+|  "All Locators", ''validator'' |   Assert that a value exists in the provided form element | 
+<b>asserts. assertSelected</b>
+|  Parameters |  | 
+|  "All Locators", ''validator'' |   Assert that an option was selected in a drop down or list element | 
+<b>asserts. assertChecked</b>
+|  Parameters |  | 
+|  "All Locators" |   Assert that a selected checkbox was checked | 
+<b>asserts. assertProperty</b>
+|  Parameters |  | 
+|  "All Locators", ''validator'' |   Assert the value of a provided DOM nodes property, ex. ( disabled|true or style.border|1px ) | 
+<b>asserts. assertImageLoaded</b>
+|  Parameters |  | 
+|  "All Locators" |   Assert that an image is loaded on the page | 
+<b>asserts. assertJS</b>
+|  Parameters |  | 
+|  "js" |  Assert a JavaScript expression | 
+<b>asserts. assertElemJS</b>
+|  Parameters |  | 
+|  "js" |  Asserting javascript with an element object available. ex. element.innerHTML.indexOf('something') != -1 | 
+
+h3. Adding your own assertion
+
+See [http://trac.getwindmill.com/wiki/advanced#Extensions The Advanced Usage Section]
+
+h2. Variable Registry
+
+Although the language you're writing tests already has variables you can set and use later in tests it can sometimes be useful to set variables through the windmill controller that stay around during the entire duration of your test run in the browser. 
+
+When your test comes into the IDE, it is parsed for variables that have been defined in the registry. If they exist, the variable is replaced with the value. If you would like random value that you can use for this session, that is possible as well.
+
+Syntax: 
+<code> Basic Variable: {$sometext} ex. {$myurl} </code>
+
+Behavior:
+ If it exists, it will be replaced with the value in the registry
+ If it doesn't exist, the variable syntax will be used ie. you will actually be creating a user called {$tempUser}
+
+<code>
+Random Variable: {$random(anything you want)} ex. {$random1}
+ex. client.type(text=u'{$random}@domain.com', name=u'username')
+(This string is random and up to 16 characters)
+</code>
+
+Behavior:
+ If the variable exists in the registry, it will be replaced with it's value
+ If it doesn't exist a random value will be created
+
+Example:
+This is the JSON representation of a test that uses the variable registry, the storeURL function is in the controller and available in the IDE for storing a target links address to use later.
+
+<code>
+{"method": "storeURL", "params": {"link": "[Chandler]"}, "version": "0.1"}
+{"method": "open", "params": {"url":"{$[Chandler]}"}}
+</code>
