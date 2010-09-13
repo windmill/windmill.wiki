@@ -1,0 +1,8 @@
+If a HTTP proxy is required to access your test URL, then you will need to enable and use the proxy chaining features of windmill.
+
+Add the follow item(s) to your <A HREF="http://wiki.github.com/windmill/windmill/preferences-file">Preferences File</A>:
+
+HTTP_PROXY='11.22.33.44:8080'
+#the following 2 items are only necessary if your proxy requires authentication:
+HTTP_PROXY_USER='user'
+HTTP_PROXY_PASS='pass'
