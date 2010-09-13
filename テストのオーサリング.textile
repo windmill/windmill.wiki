@@ -13,19 +13,15 @@ windmill firefox http://www.example.com
 
 Windmill の読み込みが完了すると2つのウィンドウが表示されます。ひとつはテスト対象アプリケーションのページ(http://www.example.com) で、もうひとつが Windmill IDE です。
 
-<pre><code>
-#!html
 <IMG style="height:322px;width:280px;" SRC="http://www.getwindmill.com/images/ide.png">
-</code></pre>
 
 [[BR]]
 h2. テストのレコーディング 
 
 レコーディング機能を使うことで、迅速なテスト作成が可能になります。
-<pre><code>
-#!html
+
 <IMG SRC="http://www.getwindmill.com/images/recbutton.png">
-</code></pre>
+
 * まず対象サイトのテストを開始したいページに移動します。
 * IDE のレコード・ボタン(ウィンドウ右上に並んだ丸いボタンの一番左側)を押します。するとボタンのアイコンが丸から四角に変わり、ブラウザのフォーカスが IDE からメインウィンドウに移ります。
 * テスト操作(つまりそのページでの普通のナビゲーション操作)を実行します。
@@ -36,10 +32,7 @@ h2. テストのレコーディング
 
 h2. テストの編集
 
-<pre><code>
-#!html
 <IMG SRC="http://www.getwindmill.com/images/record.png">
-</code></pre>
 
 * IDE の編集画面はテスト対象ページで実行するアクションがステップ毎に一覧表示されます(この編集画面を使わずに直接ファイルを編集することも可能です)。
 * ドロップダウンリストで特定のメソッドを選択すると、そのメソッドに対応するオプションのフィールドが入力可能になります。
@@ -60,10 +53,7 @@ h2. DOM エクスプローラー
 
 DOM エクスプローラーはアプリケーションの DOM 階層を探索、(DOM ノードのクリックにより)選択されたノードがアクションのターゲットとなるように IDE を更新してくれます。
 
-<pre><code>
-#!html
 <IMG SRC="http://www.getwindmill.com/images/dx.png">
-</code></pre>
 
 * IDE ウィンドウ右上にある X アイコンのボタン(右から2番目)を押すと DOM エクスプローラーがスタートします。
 * メインウィンドウにフォーカスが移ったら、ページ上でマウスを動かしてみましょう。マウスポインタの位置の DOM 要素が枠で囲まれて表示されます。
@@ -73,10 +63,7 @@ h2. アサーションツール
 
 アサーションツールを使うことで迅速なアサーション定義が可能になります。この機能は DOM エクスプローラーによく似ていますが、使用する目的はまったく異なります。
 
-<pre><code>
-#!html
 <IMG SRC="http://www.getwindmill.com/images/ax.png">
-</code></pre>
 
 * ウィンドウ右上、一番右側にある A アイコンのボタンをクリックするとアサーションツールが有効になります。
 * メインウィンドウにフォーカスが移り、その上でマウスを動かすとマウスポインタが位置するノードの情報が IDE 側に表示されます。
@@ -87,29 +74,20 @@ h2. Firebug Lite の統合
 
 Windmill は Firebug Lite を内部に組み込んでおり、どのブラウザを使っている場合でも Firebug と同等の有用な機能を利用できるようになっています。
 
-<pre><code>
-#!html
 <IMG SRC="http://www.getwindmill.com/images/fblite.png">
-</code></pre>
 
 h2. Output と Performance タブ
 
 Windmill IDE を使ったテストにおいて、出力はすべて Output タブに送られるため何か起こったのかをすべて把握できるようになっています。また処理パフォーマンス情報は Performance タブに記録され、アプリケーションに新機能の追加や拡張を施したときに必要なパフォーマンスの確認ができるようになっています。
 
-<pre><code>
-#!html
 <IMG  SRC="http://www.getwindmill.com/images/output.png">
 <IMG SRC="http://www.getwindmill.com/images/perf.png">
-</code></pre>
 
 h2. Settings ダイアログ
 
 Settings ダイアログにはいくつかの設定可能項目が表示され、これらを変更することでテスト実行環境をより快適なものにすることができます。
 
-<pre><code>
-#!html
 <IMG style="height:322px;width:280px;" SRC="http://www.getwindmill.com/images/settings.png">
-</code></pre>
 
 h3. System
 
