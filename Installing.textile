@@ -1,0 +1,200 @@
+h1. Installing Windmill from a pre-built package
+
+ * Note: all the commands will be entered into your platform command line (terminal, cmd prompt).
+
+h2. MacOSX
+
+h3. Pre Reqs
+ * Install xcode: http://developer.apple.com/technology/xcode.html
+ * Install Python 2.5 or 2.6 (10.4 and previous): http://www.python.org (Do not use MacPorts)
+ * Install easy_install: 
+  * Download http://peak.telecommunity.com/dist/ez_setup.py
+<code>sudo python ez_setup.py </code>
+
+<b>Install</b>
+<code>sudo easy_install windmill </code>
+
+Note, if this doesn't get you the latest version, or if there's a specific earlier version you want:
+<code>sudo easy_install -U windmill==1.3  #or whatever version you want.</code>
+
+
+<b>Run</b>
+<code>windmill shell { firefox|safari } http://www.google.com</code>
+
+----
+
+h2. Linux
+
+h3. Pre Reqs
+
+ * Install python and setuptools
+<pre><code>sudo apt-get install python2.5
+wget http://peak.telecommunity.com/dist/ez_setup.py
+sudo python ez_setup.py
+</code></pre>
+
+ * If you need SSL (https://) support
+<pre><code>sudo apt-get install python-dev
+sudo apt-get install python-pyopenssl
+</code></pre>
+
+ * Install simplejson from http://pypi.python.org/pypi/simplejson/. For Debian/Ubuntu, use 
+<code>sudo apt-get install python-simplejson</code>
+
+<b>Install</b>
+<code>sudo easy_install windmill</code>
+
+Note, if this doesn't get you the latest version, or if there's a specific earlier version you want, 
+<code>sudo easy_install -U windmill==1.3  #or whatever version you want. </code>
+
+
+<b>Run</b>
+<code>windmill shell firefox http://www.google.com</code>
+
+----
+
+h2. Windows
+
+h3. Pre Reqs
+
+ * '''(optional)''' Install cygwin: http://www.cygwin.com/
+  * Install from the internet
+  * Select packages to install, devel > subversion ( * NOTE: do NOT install the subversion-devel, and make all python packages are unchecked)
+
+ * Install Python: http://www.python.org/download/
+   * Add Python to your PATH
+    * Right click on "My Computer".
+    * Select "Properties" from the context menu.
+    * In the "System Properties" dialog box, click on the "Advanced" tab.
+    * Click on the "Environment Variables" button.
+    * Highlight the "Path" Variable in "System variables" section.
+    * Click the "Edit" button.
+    * Append the following lines to the text inside the "Variable value" text box semi-colon delimited.
+
+<pre><code>C:\Python25\
+C:\Python25\Scripts\
+</code></pre>
+
+    * *NOTE: If either entry already exists in the text box, do not add a redundant copy.
+
+   * Click "OK" on the "Edit System Variable" dialog box then "OK" on the "Environment Variables" dialog box to commit the changes.
+ * Install setuptools
+  * Download http://peak.telecommunity.com/dist/ez_setup.py
+  * Run 'python ez_setup.py' from directory where you saved the file
+<code>python ez_setup.py</code>
+
+ * Install simplejson (If using Python 2.6 skip this step as simplejson is part of Python 2.6)
+<code>easy_install http://files.turbogears.org/eggs/simplejson-1.9.2-py2.5-win32.egg</code>
+ * Install the Windows Python extensions: http://sourceforge.net/project/showfiles.php?group_id=78018
+
+<b>Install</b>
+<code>easy_install windmill</code>
+
+Note, if this doesn't get you the latest version, or if there's a specific earlier version you want, 
+<code>easy_install -U windmill==1.3  #or whatever version you want.</code>
+
+<b>Run</b>
+<code>windmill shell {browser: ie || firefox} http://www.google.com</code>
+
+h1. Installing Windmill From Source
+
+h2. MacOSX
+
+h3. Pre Reqs
+
+ * Install xcode: http://developer.apple.com/technology/xcode.html
+ * Install subversion: http://subversion.tigris.org/
+ * Install easy_install: 
+  * Download http://peak.telecommunity.com/dist/ez_setup.py
+<code>sudo python ez_setup.py</code>
+
+<b>Install</b>
+<pre><code>git clone git://github.com/windmill/windmill.git windmill
+cd windmill
+sudo python setup.py develop
+</code></pre>
+
+<b>Run</b>
+<code>windmill shell { firefox|safari } http://www.google.com</code>
+
+----
+
+h2. Linux
+
+h3. Pre Reqs
+
+ * Install subversion, python and setuptools
+<pre><code>sudo apt-get install subversion
+sudo apt-get install python2.5
+wget http://peak.telecommunity.com/dist/ez_setup.py
+sudo python ez_setup.py
+</code></pre>
+
+<b>Install</b>
+<pre><code>git clone git://github.com/windmill/windmill.git windmill
+cd windmill
+sudo python setup.py develop</code></pre>
+
+<b>Run</b>
+<code>windmill shell firefox http://www.google.com</code>
+
+----
+
+h2. Windows
+
+h3. Pre Reqs
+
+ * '''(optional)''' Install cygwin: http://www.cygwin.com/
+  * Install from the internet
+  * Select packages to install ( * NOTE: do NOT install the subversion-devel, and make all python packages are unchecked)
+
+ * Install git: http://github.com/guides/using-git-and-github-for-the-windows-for-newbies (recommended to use msysGit instead of cygwin for install)
+
+ * Install Python: http://www.python.org/download/
+    * Add Python to your PATH
+    * Right click on "My Computer".
+    * Select "Properties" from the context menu.
+    * In the "System Properties" dialog box, click on the "Advanced" tab.
+    * Click on the "Environment Variables" button.
+    * Highlight the "Path" Variable in "System variables" section.
+    * Click the "Edit" button.
+    * Append the following lines to the text inside the "Variable value" text box semi-colon delimited.
+<pre><code>C:\Python25\
+C:\Python25\Scripts\</code></pre>
+     * *NOTE: If either entry already exists in the text box, do not add a redundant copy.
+
+  * Click "OK" on the "Edit System Variable" dialog box then "OK" on the "Environment Variables" dialog box to commit the changes.
+  * Install setuptools
+  * Download http://peak.telecommunity.com/dist/ez_setup.py
+  * Run 'python ez_setup.py' from directory where you saved the file
+<code>python ez_setup.py</code>
+
+ * Install simplejson (If using Python 2.6 skip this step as simplejson is built into Python 2.6)
+<code>easy_install http://files.turbogears.org/eggs/simplejson-1.9.2-py2.5-win32.egg</code>
+ * Install the Windows Python extensions: http://sourceforge.net/project/showfiles.php?group_id=78018
+
+<b>Install</b>
+<pre><code>git clone git://github.com/windmill/windmill.git HEAD
+cd windmill
+python setup.py develop</code></pre>
+
+<b>Run</b>
+<code>windmill shell {browser: ie || firefox} http://www.google.com<code>
+
+h1. Installing for Development
+
+h3. Installing Git
+
+You'll need git installed in order to build windmill from source. http://github.com/guides/using-git-and-github-for-the-windows-for-newbies (recommended to use msysGit instead of cygwin for install)
+
+h3. Downloading from Git
+
+<code>git pull git://github.com/windmill/windmill.git HEAD</code>
+
+h3. Running setup.py
+
+If you run setup.py install's develop command you will install some egg links back to the source repository you've downloaded. This way each time you use `svn up` to update the source tree windmill will automatically update to newest.
+
+<code>python setup.py develop</code>
+
+Since you're using the source trunk, the version is subject to change. Because python egg's like to keep track of their current version you will have to re-run the previous command when the windmill version is changed in the source trunk's setup.py.
