@@ -8,7 +8,7 @@ These tests mount the local_tests directory at /windmill-unittests/ in the windm
 
 Most of the windmill unittests that require the browser to be up are in here. You can run these tests with functest, nose, or windmill.
 
-<pre><code>$ windmill test=. firefox
+<pre><code>$ windmill test=. firefox -e
 $ nosetests . --wmbrowser=firefox
 $ functest browser=firefox
 </code></pre>
@@ -21,7 +21,7 @@ This directory is exclusively for tests that require domains outside of tutorial
 
 Test authors should be careful not to rely on sites that are complex or will change often instead tests should focus on verifying that certain domain switching operations are successful.
 
-<pre><code>$ windmill test=. firefox ssl
+<pre><code>$ windmill test=. firefox ssl -e
 $ nosetests . --wmbrowser=firefox --wmssl
 </code></pre>
 
