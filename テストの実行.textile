@@ -1,4 +1,4 @@
-*<< "Windmill 日本語ドキュメント ":/windmill/windmill/wiki:Japanese *
+Windmill 日本語ドキュメント
 
 テストのオーサリング方法やデバッグのスタイルに合ったテスト実行環境を提供するため、Windmill には複数の起動方法が用意されています。
 
