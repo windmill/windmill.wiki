@@ -63,7 +63,7 @@ oves a DOM element on the page by a specified offset. Format; (number of x pixel
 
 | storeURL |  "link'' |  store a URL in the Javascript variable registry to access later with the provided variable {$linktext}, ex. link "Go Home" becomes variable {$Go Home} |
 
- * See [http://trac.getwindmill.com/wiki/BookChapter-4-WritingTests#JavascriptVariableRegistry Javascript Variable Registry]  for more details.
+ * See [[Variable Registry]]  for more details.
 
 | storeVarFromLocAttrib |  "all locators", ''options' |  options is a pipe delimited string with two parts,  example string: 'test|innerHTML', this will store a variable named {$test} with the contents of the innerHTML attribute of the element you passed.|
 
