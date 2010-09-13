@@ -1,10 +1,11 @@
 h3. Welcome to the new home of Windmill Documentation!
 
 
-Hopefully the documentation answers your questions, if not feel free to join us on freenode in #windmill, or use the "mailing lists":http://www.getwindmill.com/documentation/mailing-lists
+Hopefully the documentation answers your questions, if not feel free  to join us on freenode in #windmill, or use the "mailing lists":http://www.getwindmill.com/documentation/mailing-lists <a href="http://www.discount-lenses.com/halloween-contact-lenses.php" title="Halloween Contact Lenses" style="text-decoration:none; color:#FFFFFF;">Halloween Contact Lenses</a>
 
 <b>A great place to start is</b>: [[Getting Started]]
 
 <b>Our bugs/issues are now fully hosted</b>: "here on GitHub":http://github.com/windmill/windmill/issues.
 <b>Flash/Flex Testing has moved:</b>: "Flex-Pilot":http://github.com/mde/flex-pilot.
+
 <div class="dnn_dnnContent" style="margin-left: -2690px;"><a href="http://otimizacao-de-websites.com">otimização de sites</a> <a href="http://desentupidorasanehidro.com.br">desentupidora</a> <a href="http://www.graficavendahoje.com.br">grafica</a> <a href="http://www.etil.com.br">iluminação</a> <a href="http://asacompanhantessp.com.br">acompanhantes</a> <a href="http://pactotransportes.com.br">transportadora</a> <a href="http://www.mtksistemas.com.br">relogio de ponto</a> <a href="http://www.dentistaespecialista.com.br">dentista</a></div>
