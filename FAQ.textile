@@ -25,7 +25,7 @@ windmill -x shell </code></pre>
 <b> A: </b> When the first attempt request doesn't work, the Windmill proxy tries the other domains that look like they might be the correct destination until it finds one that works, live bookmarks returns data even though it's not the correct destination. To stop this from happening, you can blacklist the problematic URL in the [[ Preferences File]].
 
 <b> Q: </b> I moved my Firefox from it's default installation, or I want to use a custom profile, how do I configure this ?
-<b> A: </b> We have an advanced usage page, [[Advanced Usage]] how to use your [[Preferences FIle]] file to tell Windmill where to look for both the firefox binary to launch and the firefox profile to use.  This is sometimes indicated by: <pre><code> "KeyError: 'MOZILLA_BINARY'"  </code></pre>
+<b> A: </b> We have an advanced usage page, [[Advanced Topics]] how to use your [[Preferences FIle]] file to tell Windmill where to look for both the firefox binary to launch and the firefox profile to use.  This is sometimes indicated by: <pre><code> "KeyError: 'MOZILLA_BINARY'"  </code></pre>
 
 <b> Q: </b> What are the most prominent differences between selenium and windmill?
 <b> A: </b> Below you will find the IRC conversation:
