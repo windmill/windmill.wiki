@@ -34,6 +34,12 @@ def test():
 
 Notice that the object returned from client.waits.forElement is not a simple boolean, it's actually the entire result object returned from the windmill IDE. It includes the starttime, endtime, and other debugging information about the test call.
 
+h3. Executing JavaScript code and getting back the result
+
+<pre><code>       code = "lookupNode({id: '%s'}).text" % node_id
+        result = self.client.commands.execJS(code=code)['result']
+</code></pre>
+
 h3. Passing Variables from the command line
 
 Anything passed to windmill that isn't a used argument is stuck into the functest registry, which you can then access from within Python inside your tests.
