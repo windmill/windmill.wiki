@@ -1,0 +1,25 @@
+h3. Add code that executes on hitting an exception, in any of your tests
+
+For example, the following snippet captures a transaction_id within the application under test, whenever the script errors out.
+
+This code takes advantage of python's "with syntax":http://effbot.org/zone/python-with-statement.htm 
+
+In my_common.py -- my common methods
+
+bc. class MyCustomTestClient(WindmillTestClient):
+    def __enter__(self):
+        return self
+    def __exit__(self, exc_type, exc_value, traceback):
+        if exc_type:  #if there was an exception, capture and print the transaction_id
+            tids = self.execJS(js="$('#transaction_id').text()")['output']
+            print "******************************************************"
+            print "TID(s): %s" % tids
+            print "******************************************************"            
+            raise
+
+In each test_xxx.py file 
+
+bc. def test_xxx():
+    with create_client(__name__) as c:   
+        c.open(url=c.URLROOT + u'/view/en/hayward')
+        &etc...
