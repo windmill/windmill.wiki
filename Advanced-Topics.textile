@@ -20,6 +20,8 @@ Quit windmill.
 
 Now you need to edit your local windmill prefs.py, on Mac this should be in ~/Library/Application Support/windmill/prefs.py
 
+On PC this should be in C:\Documents and Settings\USERNAME\Application Data\windmill\prefs.py
+
 <pre><code>MOZILLA_CREATE_NEW_PROFILE = False
 MOZILLA_DEFAULT_PROFILE = '~/place/you/put/your/profile'
 </code></pre>
