@@ -5,7 +5,7 @@
 <b> A: </b> You need to run windmill with the "ssl" flag, this will enable windmill's ssl support. See the [wiki:SSL] page for details on how to get SSL working on various platforms.
 
 <b> Q: </b> How do I pass variables in to my Python tests?
-<b> A: </b> This turns out to be a very common need for dynamic tests that login to a service or need to be configurable for different test runners or configurations. If you are using Python tests, there is a very easy way to accomplish this task and it is documented in [[Using the IDE]]
+<b> A: </b> This turns out to be a very common need for dynamic tests that login to a service or need to be configurable for different test runners or configurations. If you are using Python tests, there is a very easy way to accomplish this task and it is documented in [[Building Tests]]
 
 <b> Q: </b> Where should I look for information about reporting test results? 
 <b> A: </b> We have functionality available to make this easier but the formatting is a generally custom to your requirements. Mikeal Rogers wrote a "great blog post":http://www.mikealrogers.com/archives/46 outlining his solution for generating JUnit compatible output, but beyond that consult your local Python wizard or come talk to us.
