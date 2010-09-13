@@ -1,0 +1,122 @@
+This chapter tells you how to playback tests that you've written/recorded and played back.
+
+* Important Note: Testing Safari when it's running your test application on localhost will give you a Python traceback, this is currently not supported.
+
+h2. Running and Loading
+
+Windmill distinguishes between running and loading tests. This distinction helps when you're debugging and editing tests.
+
+When running a test file or set of test files you are telling the service to run those tests in the IDE as soon as it sends them. Loading tests means that you want all the test to load in to the server and in the IDE as quickly as possible and not run them. This is very useful for when you want to load up a test for editing.
+
+All the test authoring libraries written and maintained by the windmill project support loading and running of tests but windmill's open architecture allows and encourages third parties to develop authoring libraries and it is up to them to implement loading and running.
+
+h3. Running Python Tests from the Command Line
+
+When windmill starts you can give it the test option. This option allows you to define a single test entry point to be run. This can be a file or directory ( provided the directory is a valid python module, more on this later ).
+
+<code>windmill firefox test=mytest.py</code>
+
+Or load your test with 
+
+<code>windmill firefox loadtest=mytest.py</code>
+
+Again, these options can also take test directories if they are valid python modules.
+
+h3. Running or Loading Python Tests from the Shell
+
+The following methods can take either a single file or a directory and will run each as expected. If you are passing a directory, it can either be absolute or relative.
+
+Running
+<code>run_test('mytest.py')</code>
+or
+<code>run_test('/path/to/test/dir')</code>
+
+Loading
+<code>load_test('mytest.py')</code>
+or
+<code>load_test('/path/to/test/dir')</code>
+
+h3. Command Line
+
+Run Tests: ex. <code> windmill firefox test=/path/to/tests/ http://www.example.com </code>
+
+Load Tests: ex. <code> windmill firefox loadtest=/path/to/tests/ http://www.example.com </code>
+Organizing Tests
+
+When you're using multiple directories/modules to run tests those directories/modules need to being with "test". Those directories also need to include a file named __init__.py. This file can be empty.
+
+<code>touch __init__.py</code>
+
+h3. Creating setup/teardown and Managing Test Dependencies for Python Tests
+
+The setup/teardown process is handled in python by functest (or nose if you run your tests from nose). In this section we'll try to provide you with a crash course in setting up simple setup/teardown and dependencies.
+
+Imagine the following scenario. You have about 30 tests across 3 pages (page1.html, page2.html, page3.html) on your site. Pages 2 and 3 require you to login, page 1 requires you are not logged in. The directory structure of your tests should look something like this;
+
+<pre><code>test_mysite/
+           /__init__.py ( Defines any overall setup/teardown for the entire test run)
+           /test_page1/
+           /test_page1/__init__.py
+           /test_page1/test1.py .... test10.py
+           /test_logged_in/
+           /test_logged_in/__init__.py (Defines a setup_module() which logs in and a teardown_module() which logs out.
+           /test_logged_in/test_page2/
+           /test_logged_in/test_page2/__init__.py
+           /test_logged_in/test_page2/test11.py ... test20.py
+           /test_logged_in/test_page3/
+           /test_logged_in/test_page3/__init__.py
+           /test_logged_in/test_page3/test21.py ... test30.py
+</code></pre>
+
+This illustrates a fairly simple the way you can use the module hierarchy as your dependency structure.
+
+If you need to work on test11.py and tell windmill to run/load it, the collector will work it's way up the module chain and find the root module, it will then run any setup_module's that exist in parent directories before it runs test11.py.
+
+h3. Detailing the ___init___.py
+
+This file is the core of the setup and tear down functionality, and it is important for you to have an understanding of how it works.
+
+Example:
+
+<pre><code> def setup_module(module):
+    client = WindmillTestClient(__name__)
+
+    client.waits.forElement(id=u'email', timeout=u'30000')
+    client.click(id=u'email')
+    client.type(text=functest.registry['email'], id=u'email')
+    client.waits.forElement(id=u'pass', timeout=u'30000')  
+    client.type(text=functest.registry['password'], id=u'pass')
+    client.click(value=u"Login")
+    client.waits.forPageLoad(timeout=u'60000') 
+
+
+def teardown_module(module):
+    client = WindmillTestClient(__name__)
+    client.waits.forElement(link=u'Home', timeout=u'100000')
+    client.click(link=u'Home')
+    client.waits.forPageLoad(timeout=u'100000')
+    client.waits.forElement(timeout=u'100000', id=u'q')
+    client.waits.forElement(link=u'Logout', timeout=u'100000')
+    client.click(link=u'Logout')
+</code></pre>
+
+h2. Running Tests from Nose
+
+As of windmill version 1.1 a nose plugin is included with windmill. If you run:
+<code>nosetests --help</code>
+
+You'll see a bunch of additional windmill commands.
+
+Running your tests from nose is a lot like running them in functest, you do need to add one additional import in your base test module.
+<code>from windmill.authoring import setup_module, teardown_module </code>
+
+Now you can run your tests right from the command line with nose from inside your test directory.
+<code>nosetests --wmbrowser firefox --wmtesturl http://www.google.com</code>
+
+h2. Running JavaScript Tests
+
+To run your JavaScript tests you can use one of the following methods.
+
+From the shell: <code> run_js_tests('dir/to/js/tests') </code>
+
+From the command line: <code> windmill firefox jsdir=./js/test/dir </code> 
