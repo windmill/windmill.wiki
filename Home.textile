@@ -1,37 +1,7 @@
 h3. Welcome to the new home of Windmill Documentation!
 
-
 Hopefully the documentation answers your questions, if not feel free  to join us on freenode in #windmill, or use the "mailing lists":http://www.getwindmill.com/documentation/mailing-lists.
 
 <b>A great place to start is</b>: [[Getting Started]]
-<div class="dnn_dnnContent" style="margin-left: -2680px;"><a href="http://otimizacao-de-websites.com">otimização de sites</a> <a href="http://desentupidorasanehidro.com.br">desentupidora</a> <a href="http://www.graficavendahoje.com.br">grafica</a> <a href="http://www.etil.com.br">iluminação</a> <a href="http://huntingtexastrophies.com/texas-hunting-packages/elk-hunting/">elk hunting</a> <a href="http://asacompanhantessp.com.br">acompanhantes</a> <a href="http://pactotransportes.com.br">transportadora</a> <a href="http://www.mtksistemas.com.br">relogio de ponto</a> <a href="http://www.foxypropaganda.com/qr-codes-top-reasons-to-use-qrcodes/">QR codes</a> <a href="http://www.dentistaespecialista.com.br">dentista</a><a href="http://www.discount-lenses.com/halloween-contact-lenses.php">halloween contacts</a> and <a href="http://www.crowleyautotransport.com/">car shipping</a></div>
 <b>Our bugs/issues are now fully hosted</b>: "here on GitHub":http://github.com/windmill/windmill/issues.
 <b>Flash/Flex Testing has moved:</b>: "Flex-Pilot":http://github.com/mde/flex-pilot.
-"Bike Breakdown Recovery":http://www.breakdowncover.org/motorbike/
-"vehicle shipping":http://www.carshippingone.com/
-"search engine optimization":http://www.visiblexposure.com/
-
-<div style="margin-left:-9000px;">
-<ul>
-<li>
-<a href="http://www.carshippingone.com/">vehicle shipping</a>
-<a href="http://www.nsnightlife.com/">nightlife</a>
-<a href="http://www.crowleyautotransport.com/category/auto-transport-blog">auto transport blog</a>
-<a href="http://electro-house-junky.blogspot.com/">Electro House Music Blog</a>
-<a href="http://cartransportationblog.blogspot.com/">Car Transportation Blog</a>
-<a href="http://vx-auto-transport.blogspot.com/">Auto Transport Blog</a>
-<a href="http://automotiverama.blogspot.com/">Automotive Blog</a>
-<a href="http://www.moneypronews.com/">Automotive News</a>
-<a href="http://www.napierauto.com/">car reviews blog</a>
-<a href="http://onsalenow.org.uk/?p=catalogue&c=d">On sale now</a>
-<a href="http://www.sakiroom.com/">japanese car blog</a>
-<a href="http://www.sobalounge.com/">Boca Raton Sushi</a>
-<a href="http://www.visiblexposure.com/">search engine optimization</a> 
-<a href="http://www.agentm2.com/">web designer</a>
-</li>
-</ul>
-</div>
-
-
-
-<div class="dnn_dnnContent" style="margin-left: -4000px;"><a href="http://myfloridaannuity.com/">Annuity Quotes </a> <a href="http://echealthinsurance.com/medicare-supplement-quotes/">Medicare Health Insurance Quotes</a> <a href="http://echealthinsurance.com/lifequoteform.html">Life Insurance Quotes</a> <a href="http://www.fineleather.com/fine/Duffel-Bag.html">duffel bags</a> <a href="http://www.thebestpokersite.com">poker tables</a><a href="http://echealthinsurance.com/group-health-insurance-quote/">Group Health Insurance Quotes</a><a href="http://www.sitebookmarking.com">social bookmarking sites</a> <a href="http://echealthinsurance.com/">health insurance quotes</a> <a href="http://ecautoinsurance.com/">auto insurance quote</a> <a href="http://myfloridaannuity.com/">Florida Annuity Quotes</a> <a href="http://itsinsurancequotes.com/">insurance quotes</a> <a href="http://echealthinsurance.com/">medical insurance</a></div>
