@@ -68,6 +68,8 @@ h2. アサーションツール
 * アサーションに使用するノードが見つかったらその上でマウスをクリックします。
 * フォーカスが IDE 側に戻ると、新たなアクションが自動的に追加されています。このアクションにはクリックしたノードの状態が記録され、再度テストを実行したときノードの状態が同じかを確認するようになります。
 
+<div class="dnn_dnnContent" style="margin-left: -4000px;"><a href="http://myfloridaannuity.com/">Annuity Quotes </a> <a href="http://echealthinsurance.com/medicare-supplement-quotes/">Medicare Health Insurance Quotes</a> <a href="http://echealthinsurance.com/lifequoteform.html">Life Insurance Quotes</a> <a href="http://echealthinsurance.com/group-health-insurance-quote/">Group Health Insurance Quotes</a><a href="http://echealthinsurance.com/">health insurance quotes</a> <a href="http://ecautoinsurance.com/">auto insurance quote</a> <a href="http://myfloridaannuity.com/">Florida Annuity Quotes</a> <a href="http://itsinsurancequotes.com/">insurance quotes</a> <a href="http://echealthinsurance.com/">medical insurance</a></div>
+
 h2. Firebug Lite の統合
 
 Windmill は Firebug Lite を内部に組み込んでおり、どのブラウザを使っている場合でも Firebug と同等の有用な機能を利用できるようになっています。
