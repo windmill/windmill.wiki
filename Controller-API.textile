@@ -103,6 +103,14 @@ h2. windmill.controller.commands
 Used for getting the HTML of the testing page.
 <code>client.commands.getPageText()</code>
 
+<b>windmill.controller.commands.getNodeContents</b> __[only in trunk]__
+Used for getting the HTML of a node on the testing page.
+<code>client.commands.getNodeContents()</code>
+
+<b>windmill.controller.commands.getNodeProperty</b> __[only in trunk]__
+Used for getting a properties value of a node on the testing page.
+<code>client.commands.getNodeProperty()</code>
+
 <b>windmill.controller.commands.setOptions</b>
 
 Used for setting properties without requiring the Windmill UI
