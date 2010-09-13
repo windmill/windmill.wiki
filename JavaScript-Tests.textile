@@ -320,3 +320,19 @@ h3. Directly from the command line
 Limiting to a specific test or phase can also be done when running tests from the command line using the `jsphase` and `jsfilter` options, like so:
 
 <code> windmill firefox http://yourdomain.com jsdir=./js/test/dir jsfilter=ns:test_fleegixXhr jsphase=setup </code>
+
+h3. Testing code which aguments native objects
+
+If your code aguments native objects (`String`, `Number`, etc.) you will have to change the way your scripts are loaded by Windmill - from using browser's `eval()` function to script-tag insertion method.
+
+You can do that from command line with `scriptappend` flag:
+
+<code> windmill firefox http://yourdomain.com jsdir=./js/test/dir scriptappend </code>
+
+or in Windmill Python shell by:
+
+<code>windmill.settings['SCRIPT_APPEND_ONLY'] = True</code>
+
+Note that using this method Windmill won't be able to report syntax errors, but in return you will get a "object test_X cannon't be found in any file", thus hinting that you have a syntax error in file which defines that test.
+
+You can aid yourself by using "Google's Closure Compiler":http://code.google.com/closure/compiler/ which is pretty good at spotting syntax errors.
