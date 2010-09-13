@@ -6,7 +6,7 @@
 
 <b> Q: </b> How can I find out if I'm running Windmill branch or head?
 <b> A: </b> Do the following: 
-<pre><code>  $python 
+<pre><code>    $python 
     >>> import windmill
     >>> windmill.__file__
 </code></pre>
