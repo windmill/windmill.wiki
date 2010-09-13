@@ -6,6 +6,6 @@ Hopefully the documentation answers your questions, if not feel free to join us 
 
 <b>A great place to start is</b>: [[Getting Started]]
 
-Our issues are now fully hosted "here on GitHub":http://github.com/windmill/windmill/issues.
+<b>Our bugs/issues are now fully hosted</b>: "here on GitHub":http://github.com/windmill/windmill/issues.
 
 Thanks for participating.
