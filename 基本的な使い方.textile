@@ -1,0 +1,155 @@
+Windmill 日本語ドキュメント
+
+テストのオーサリング方法やデバッグのスタイルに合ったテスト実行環境を提供するため、Windmill には複数の起動方法が用意されています。
+
+h2. コマンドライン・ユーティリティ
+
+まずは windmill コマンドラインのヘルプ出力を見てみましょう。
+
+<pre><code>
+windmill web test automation system.
+    windmill "action [option=value] [firefox|ie|safari] [http://www.example.com":/windmill/windmill/-cdelptmxs]
+
+Available Actions:
+    shell         Enter the windmilll shell environment (modified python shell).
+                  Uses ipython if installed. Exit using ^d
+    run_service   Run the windmill service in foreground. Kill using ^c.
+
+Available Options:
+    browserdebug :: Enable browser debugging.
+        Python tests will all load in to the server at once. Defaults to False
+    -c, continueonfailure :: Keep the browser running tests after failure. Defaults to False
+    -d, debug :: Turn on debugging.
+    -e, exit :: Exit after all tests have run. Defaults to False
+    extensions= :: The directory containing any windmill javascript extensions.
+    firebug :: Install Full Firebug. Firefox only!
+    jsdir= :: [[JavaScript]] Test Framework :
+        Root directory of [[JavaScript]] tests.
+    jsfilter= :: [[JavaScript]] Test Framework :
+        Filter tests, example; ns:test_login,tests:test_user.
+    jsphase= :: [[JavaScript]] Test Framework :
+        Specify the phases the framework should run example; setup,test,teardown
+    -l, loadtest= :: Run the given test file/dir
+    loglevel= :: Log level command, sets the global logging level.
+    nocompress :: Do not compress windmill javascript files. Defaults to False
+    -p, pdb :: Enable pdb debugging when running python tests. Defaults to False
+    port= :: Set port for windmill to run. Default is 4444.
+    -t, test= :: Run the given test file/dir
+    ssl :: Enable SSL support. 
+    chrome :: Start the Chrome browser. Windows Only. Defaults to False
+    -m, firefox :: Start the firefox browser. Defaults to False
+    -x, ie :: Start the internet explorer browser. Windows Only. Defaults to False
+    -s, safari :: Start the Safari browser. Defaults to False
+    usecode :: Use the code module rather than ipython. Defaults to False
+</code></pre>
+
+h3. アクション
+*Available Actions(利用可能なアクション)* とは Windmill 起動の際に選択可能な環境を意味しています。
+
+_shell_ は Windmillを起動後、そのコントロール操作が可能な Python シェルを起動します。このシェルのローカルスコープには、デバッグやテストの実行に便利な数々のオブジェクトや関数が予め組込まれています。
+
+_run_service_ は単純に Windmill をフォアグラウンドで起動、終了シグナルを受信するまでそのまま動き続けます。この環境は連続的な処理を行うためのもので、デバッグの必要がなく単純にテストを実行する場合に適しています。
+
+_wx_ 環境はサービスの制御用に wxPython のGUIアプリケーションを起動します。この GUI はまだ開発初期段階で、いくつかの機能制限やまだ荒削りな面がありますが、将来的にはこの環境を Windmill のデフォルトとする予定です。
+
+h3. オプション
+
+h3. ブラウザと URL
+
+Windmill は起動時に引数で使用するブラウザを指定することができます。ただしシェル にはブラウザを起動するためのコマンドが別途用意されているため、ブラウザの指定はシェル以外のアクションを使う場合必須で、シェルを使う場合はオプション扱いとなっています。
+
+またコマンドライン引数には、テストを開始する URL も指定できるようになっています。URL を省略して起動することも可能ですが、指定した方がよりスムーズに作業を行えることでしょう。(クロスドメインのテストについても後で記述する予定)
+
+<pre><code>
+windmill firefox http://www.example.com
+</code></pre>
+
+h2. シェル環境
+
+では Windmill シェルを起動してみましょう。
+
+<pre><code>
+windmill shell http://www.example.com
+</code></pre>
+
+* *ipython* について
+   * Python プログラミング経験のない方は ipython をインストールして使うことを強くお勧めします。ipython が提供するオブジェクトのイントロスペクション機能とコマンド履歴機能が、操作環境を快適にしてくれるはずです。私たちは Windmill を*誰もが*操作やデバッグをできる限り簡単にできるようにシェル環境を作成していますが、ipython を使うとそれがさらに分かりやすくなります。
+   * ipython がインストールされていると、Windmill は _code'' モジュールを使う Python 標準シェルの代わりに ipython を起動します。逆に ipython を使わずに標準シェルを起動したいときは ''usecode_ オプションを指定します。
+   * コンパイル済みのバイナリには ipython を同梱する予定です。
+   * このセクションの以降の記述は、ipython の利用が前提になっています。
+
+シェル環境の説明に戻りましょう。
+
+シェルが起動するとまず、一風変わったプロンプトの表示に気付くはずです。
+
+<pre><code>
+In [1]:
+</code></pre>
+
+シェル環境では Windmill が提供するすべての _オブジェクト_ を利用することができます。シェルで *dir()* を実行すると、オブジェクトの一覧が表示されます。
+
+<pre><code>
+#!python
+ [
+... 
+ 'clear_queue',
+ 'frame',
+ 'help',
+ 'httpd',
+ 'httpd_thread',
+ 'jsonrpc_client',
+ 'load_test',
+ 'logger',
+ 'logging',
+ 'os',
+ 'run_test',
+ 'show_queue',
+ 'sleep',
+ 'start_firefox',
+ 'start_ie',
+ 'start_safari',
+ 'sys',
+ 'windmill',
+ 'xmlrpc_client']
+</code></pre>
+
+これらのオブジェクトの大半は単純な呼び出しが可能な関数です。オブジェクトに関してさらに情報を得たいときは、そのオブジェクト名の最後に *?* を付けて入力してください。すると ipython がオブジェクトを調べて詳しい情報を表示します。
+
+<pre><code>
+In [2]: start_firefox?
+Type:           function
+Base Class:     <type 'function'>
+String Form:    <function start_firefox at 0x172ed30>
+Namespace:      Interactive
+File:           /Users/mikeal/Documents/projects/windmill/trunk/windmill/bin/shell_objects.py
+Definition:     start_firefox()
+Docstring:
+    Start the Firefox web browser configured for windmill
+Class Docstring:
+    function(code, globals"name[, argdefs[, closure]]":/windmill/windmill/,)
+    
+    Create a function object from a code object and a dictionary.
+    The optional name string overrides the name from the code object.
+    The optional argdefs tuple specifies the default argument values.
+    The optional closure tuple supplies the bindings for free variables.
+Constructor Docstring:
+    x.__init__(...) initializes x; see x.__class__.__doc__ for signature
+Callable:       Yes
+Call def:       Calling definition not available.Call docstring:
+    x.__call__(...) <==> x(...)
+</code></pre>
+
+この関数を使って firefox を起動するには次のようにします。
+
+<pre><code>
+In [3]: start_firefox()
+</code></pre>
+
+h2. wxWindmill の利用
+
+"wxWindmill Wiki Page":/windmill/windmill/wiki:wxWindmill
+
+
+* "紹介ビデオを見る":http://www.getwindmill.com/features/windmill-introduction-video
+* "よくある質問":http://www.getwindmill.com/documentation/faq
+* Type 'windmill firefox' in your terminal
