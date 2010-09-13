@@ -49,7 +49,7 @@ def setup_module(module):
     client.type(text=functest.registry['password'], id=u'pass')
     client.click(value=u"Login")
     client.waits.forPageLoad(timeout=u'60000')
-</pre></code>
+</code></pre>
 
 <code> functest.registry['email'] </code> corresponds to the command line parameter you are passing in and will be substituted for the value when the test is run.
 
