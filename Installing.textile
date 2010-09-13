@@ -98,7 +98,7 @@ h2. MacOSX
 
 h3. Pre Reqs
 
- * Install git http://git-scm.com/
+ * Install git from http://code.google.com/p/git-osx-installer/downloads/list?can=3 or http://git-scm.com/ 
  * Install xcode: http://developer.apple.com/technology/xcode.html
  * Install easy_install: 
   * Download http://peak.telecommunity.com/dist/ez_setup.py
