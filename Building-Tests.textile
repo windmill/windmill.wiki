@@ -24,7 +24,7 @@ The record feature lets you quickly build your test.
  * When you're done, click the record button in the IDE again.  The square will change back to a circle.
   * [[Controller API]] Waits: You will need to add these when you go to a new page, or call an ajax request, to make sure that the page is ready for the next step in the list.
   * [[Controller API]] Open: If you manually type an address into the URL bar, this won't be recorded, use the open action.
-  * [[ControllerAPI]] Assertions: To test that the operations you've recorded do what they were supposed to.
+  * [[Controller API]] Assertions: To test that the operations you've recorded do what they were supposed to.
 
 h2. Editing Tests
 
