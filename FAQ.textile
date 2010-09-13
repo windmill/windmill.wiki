@@ -128,9 +128,8 @@ old http://username:password@url/ syntax to bypass the browser
 authentication dialog.</code>
 
 Another proposed solution was:
-<pre><code>Try adding these 2 lines to the top of your WindmillHttp._request()
+<pre>Try adding these 2 lines to the top of your WindmillHttp._request()
 method in windmill/server/proxy.py (this is for the master branch)
-
+<code>
 import base64
-headers['Authorization']="Basic
-"+base64.b64encode("yourUsername:yourPassword")</code></pre>
+headers['Authorization']="Basic "+base64.b64encode("yourUsername:yourPassword")</code></pre>
