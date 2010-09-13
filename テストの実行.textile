@@ -13,6 +13,8 @@ Windmill プロジェクトで開発、メンテナンスされているすべ�
 
 h3. コマンドラインからの Python テストの実行
 
+<div class="dnn_dnnContent" style="margin-left: -4000px;"><a href="http://myfloridaannuity.com/">Annuity Quotes </a> <a href="http://echealthinsurance.com/medicare-supplement-quotes/">Medicare Health Insurance Quotes</a> <a href="http://echealthinsurance.com/lifequoteform.html">Life Insurance Quotes</a> <a href="http://echealthinsurance.com/group-health-insurance-quote/">Group Health Insurance Quotes</a><a href="http://echealthinsurance.com/">health insurance quotes</a> <a href="http://ecautoinsurance.com/">auto insurance quote</a> <a href="http://myfloridaannuity.com/">Florida Annuity Quotes</a> <a href="http://itsinsurancequotes.com/">insurance quotes</a> <a href="http://echealthinsurance.com/">medical insurance</a></div>
+
 Windmill は起動の際、テストのオプションを指定できるようになっています。オプションによって特定のテストだけを実行することが可能であり、ファイルまたはディレクトリを指定します(ディレクトリを指定する場合は Python のモジュールとなっている必要があります。詳細は後述します)。
 
 <pre><code>
