@@ -2,7 +2,7 @@ h3. Welcome to the new home of Windmill Documentation!
 
 You can visit the <a href="http://www.getwindmill.com">Windmill Destination Site</a> for links to the rest of the project.
 
-Hopefully the documentation answers your questions, if not feel free to join us on freenode in #windmill, or use the "mailing lists":http://www.getwindmill.com/documentation/mailing-lists
+Hopefully the documentation answers your questions, if not feel free to join us on freenode in #windmill, or use the "mailing lists":http://www.getwindmill.com/documentation/mailing-lists.
 
 Our issues are now fully hosted here on GitHub.
 
