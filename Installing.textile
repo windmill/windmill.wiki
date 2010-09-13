@@ -145,7 +145,7 @@ h2. Windows
 
 h3. Pre Reqs
 
- * '''(optional)''' Install cygwin: http://www.cygwin.com/
+ * <b>(optional)</b> Install cygwin: http://www.cygwin.com/
   * Install from the internet
   * Select packages to install ( * NOTE: do NOT install the subversion-devel, and make all python packages are unchecked)
 
