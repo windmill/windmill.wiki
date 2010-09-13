@@ -26,7 +26,7 @@ On PC this should be in C:\Documents and Settings\USERNAME\Application Data\wind
 MOZILLA_DEFAULT_PROFILE = '~/place/you/put/your/profile'
 </code></pre>
 
-From now one windmill will always launch that profile, and any plugins you install will be available the next time around.
+From now on, windmill will always launch that profile, and any plugins you install will be available the next time around.
 
 h1. Extensions
 
