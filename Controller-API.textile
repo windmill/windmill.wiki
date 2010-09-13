@@ -58,6 +58,7 @@ oves a DOM element on the page by a specified offset. Format; (number of x pixel
 | waits.forPageLoad |  ''timeout'' |  Waits for a new page to load in the testing window |
 | waits.forJS |  ''js'' |  Waits for the result of the eval'd string of !JavaScript code to return true |
 | waits.forNotTitle |  "title", ''timeout'' |  Waits for the testing window to NOT have the provided title. |
+| scroll |  "coords'' | how many pixels would you like to scroll: x, y |
 | storeVarFromJS |  "options'' | options is a pipe delimited string with two parts,  example string: 'test -pipe- window.location.href', this will store a variable named {$test} with the testing windows url |
  * You can then access from any future test by simply putting the string {$test} in the options. Example of that: {method:"open", params: {url:"{$test}"}}.
 
