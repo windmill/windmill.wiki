@@ -19,8 +19,9 @@ def test():
     client.type(text=u'A description for the properties test', id=u'noteDescription')
     if client.execJS(js='1 == 0')['output']:
         pass
-   if client.execJS(js=''lookupNode({id: 'a_node_id'}).innerHTML")['output'] == "some test":
+    if client.execJS(js=''lookupNode({id: 'a_node_id'}).innerHTML")['output'] == "some test":
        pass
+    client.keyPress(id=u'some_id', options='a,true,false,false,false,false')
 </code></pre>
 
 By default WindmillTestClient will throw an assertion whenever a test has a failed result. This triggers a failure for that test method in functest.
