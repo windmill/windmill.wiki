@@ -31,7 +31,7 @@ These are Windmill JavaScript tests that are used to test both the JavaScript te
 
 These tests must be run with the windmill binary
 
-<code>$ windmill jsdir=. firefox</code>
+<code>$ windmill jsdir=. firefox -e</code>
 
 h2. Python Tests
 
