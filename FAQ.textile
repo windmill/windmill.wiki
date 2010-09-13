@@ -5,10 +5,10 @@
 <b> A: </b> You need to run windmill with the "ssl" flag, this will enable windmill's ssl support. See the [wiki:SSL] page for details on how to get SSL working on various platforms.
 
 <b> Q: </b> How do I pass variables in to my Python tests?
-<b> A: </b> This turns out to be a very common need for dynamic tests that login to a service or need to be configurable for different test runners or configurations. If you are using Python tests, there is a very easy way to accomplish this task and it is [http://trac.getwindmill.com/wiki/authoringtests#PythonTests documented here in the Windmill Book, writing Python Tests Section]
+<b> A: </b> This turns out to be a very common need for dynamic tests that login to a service or need to be configurable for different test runners or configurations. If you are using Python tests, there is a very easy way to accomplish this task and it is documented in [[Using the IDE]]
 
 <b> Q: </b> Where should I look for information about reporting test results? 
-<b> A: </b> We have functionality available to make this easier but the formatting is a generally custom to your requirements. Mikeal Rogers wrote a [http://www.mikealrogers.com/archives/46 great blog post] outlining his solution for generating JUnit compatible output, but beyond that consult your local Python wizard or come talk to us.
+<b> A: </b> We have functionality available to make this easier but the formatting is a generally custom to your requirements. Mikeal Rogers wrote a "great blog post":http://www.mikealrogers.com/archives/46 outlining his solution for generating JUnit compatible output, but beyond that consult your local Python wizard or come talk to us.
 
 <b> Q: </b> How to make standalone IE6 work? 
 <b> A: </b>
@@ -22,10 +22,10 @@ In a command window:
 windmill -x shell </code></pre>
 
 <b> Q: </b> Why does Windmill keep resolving my requests to Mozilla live bookmarks ?
-<b> A: </b> When the first attempt request doesn't work, the Windmill proxy tries the other domains that look like they might be the correct destination until it finds one that works, live bookmarks returns data even though it's not the correct destination. To stop this from happening, you can blacklist the problematic URL in the [http://trac.getwindmill.com/wiki/PreferencesFile prefs.py file].
+<b> A: </b> When the first attempt request doesn't work, the Windmill proxy tries the other domains that look like they might be the correct destination until it finds one that works, live bookmarks returns data even though it's not the correct destination. To stop this from happening, you can blacklist the problematic URL in the [[ Preferences File]].
 
 <b> Q: </b> I moved my Firefox from it's default installation, or I want to use a custom profile, how do I configure this ?
-<b> A: </b> We have [http://trac.getwindmill.com/wiki/advanced documented on the Advanced usage page] how to use your [http://trac.getwindmill.com/wiki/advanced prefs.py] file to tell Windmill where to look for both the firefox binary to launch and the firefox profile to use.  This is sometimes indicated by: <pre><code> "KeyError: 'MOZILLA_BINARY'"  </code></pre>
+<b> A: </b> We have an advanced usage page, [[Advanced Usage]] how to use your [[Preferences FIle]] file to tell Windmill where to look for both the firefox binary to launch and the firefox profile to use.  This is sometimes indicated by: <pre><code> "KeyError: 'MOZILLA_BINARY'"  </code></pre>
 
 <b> Q: </b> What are the most prominent differences between selenium and windmill?
 <b> A: </b> Below you will find the IRC conversation:
