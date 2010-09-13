@@ -127,7 +127,7 @@ This returns all of the available methods in the controller and its objects.
 | asserts. assertValue |  "all locators", ''validator'' |   Assert that a value exists in the provided form element |
 | asserts. assertSelected |  "all locators", ''validator'' |   Assert that an option was selected in a drop down or list element |
 | asserts. assertChecked |  "all locators" |   Assert that a selected checkbox was checked |
-| asserts. assertProperty |  "All Locators", ''validator'' |   Assert the value of a provided DOM nodes property, ex. ( disabled 'pipe' true or style.border|1px ) |
+| asserts. assertProperty |  "All Locators", ''validator'' |   Assert the value of a provided DOM nodes property, ex. <code>disabled 'pipe' true</code> |
 | asserts. assertImageLoaded | "all locators" |   Assert that an image is loaded on the page |
 | asserts. assertJS |  "js" |  Assert a JavaScript expression |
 | asserts. assertElemJS |  "js" |  Asserting javascript with an element object available. ex. element.innerHTML.indexOf('something') != -1 |
