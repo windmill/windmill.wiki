@@ -74,19 +74,24 @@ h2. Usage Examples
 
 Click a link that's of class foo & has an attribute bar, whose value matches baz.
 <code>client.click(jquery=u'("a.foo[bar*=\'baz\']")[0]')</code>
+
 Find the last form with class foo. within it, find a button that matches regex bar.
 <code>client.click(jquery=u'("form.foo:last button[name=\'bar\']")[0]')</code>
+
 Select a node that :contains specific text
 <code>click.click(jquery=u'("div.fbs-li-name:contains(\'%s\')")[0]' % value)</code>
+
 Select the :visible node (where there are similar nodes that aren't visible)
 <code>client.type(text=topic_name, jquery=u'("input.adddatameta-input:visible")[0]') </code>
+
 Select one node, then go to a child of it
 <code>#find a div whose fb__pid matches foo. Within it go to a node of any type with classes bar and baz.
    client.click(jquery=u'("div[fb__pid*=\'%s\'] .prop-edit-menu-title.popup-trigger")[0]' % property)
-</code>   
-Select one node, go up to a parent of a certain type, and within that parent, select a given element.
-<code>client.click(jquery=u'("input[value=\'%s\']").parents("tr").find(".row-remove")[0]' % link)
 </code>
+
+Select one node, go up to a parent of a certain type, and within that parent, select a given element.
+<code>client.click(jquery=u'("input[value=\'%s\']").parents("tr").find(".row-remove")[0]' % link)</code>
+
 Is the "Import list" link now visible?
 <code>client.asserts.assertNode(jquery=u'("div[fb__pid*=\'%s\'] .import-link:visible")[0]' % property)</code>
 
@@ -115,33 +120,16 @@ This returns all of the available methods in the controller and its objects.
     * Note that each of these have a dynamically created inverse available, ex. asserts.assertText becomes asserts.assertNotText.
     * If you are working in the IDE you can add these by inserting a new action and then selection one of the assert functions from the drop down.
 
-<b>asserts.assertText</b>
-|  Parameters |  | 
-|  "All Locators", ''validator'' |  Validates the existence of text in a provided DOM node | 
-<b>asserts. assertNode</b>
-|  Parameters |  | 
-|  "All Locators" |  Asserts that a node exists in the DOM in the testing window | 
-<b>asserts. assertValue</b>
-|  Parameters |  | 
-|  "All Locators", ''validator'' |   Assert that a value exists in the provided form element | 
-<b>asserts. assertSelected</b>
-|  Parameters |  | 
-|  "All Locators", ''validator'' |   Assert that an option was selected in a drop down or list element | 
-<b>asserts. assertChecked</b>
-|  Parameters |  | 
-|  "All Locators" |   Assert that a selected checkbox was checked | 
-<b>asserts. assertProperty</b>
-|  Parameters |  | 
-|  "All Locators", ''validator'' |   Assert the value of a provided DOM nodes property, ex. ( disabled|true or style.border|1px ) | 
-<b>asserts. assertImageLoaded</b>
-|  Parameters |  | 
-|  "All Locators" |   Assert that an image is loaded on the page | 
-<b>asserts. assertJS</b>
-|  Parameters |  | 
-|  "js" |  Assert a JavaScript expression | 
-<b>asserts. assertElemJS</b>
-|  Parameters |  | 
-|  "js" |  Asserting javascript with an element object available. ex. element.innerHTML.indexOf('something') != -1 | 
+|_. method |_. parameters |_. description |
+| asserts.assertText |  "all locators", ''validator'' |  Validates the existence of text in a provided DOM node |
+| asserts. assertNode |  "all locators" |  Asserts that a node exists in the DOM in the testing window |
+| asserts. assertValue |  "all locators", ''validator'' |   Assert that a value exists in the provided form element |
+| asserts. assertSelected |  "all locators", ''validator'' |   Assert that an option was selected in a drop down or list element |
+| asserts. assertChecked |  "all locators" |   Assert that a selected checkbox was checked |
+| asserts. assertProperty |  "All Locators", ''validator'' |   Assert the value of a provided DOM nodes property, ex. ( disabled 'pipe' true or style.border|1px ) |
+| asserts. assertImageLoaded | "all locators" |   Assert that an image is loaded on the page |
+| asserts. assertJS |  "js" |  Assert a JavaScript expression |
+| asserts. assertElemJS |  "js" |  Asserting javascript with an element object available. ex. element.innerHTML.indexOf('something') != -1 |
 
 h3. Adding your own assertion
 
