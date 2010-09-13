@@ -6,11 +6,12 @@
 
 <b> Q: </b> How can I find out if I'm running Windmill branch or head?
 <b> A: </b> Do the following: 
-<pre><code>    $python 
+<pre><code>  $python 
     >>> import windmill
-    >>>windmill.__file__
+    >>> windmill.__file__
 </code></pre>
-This will let you know where the __init__.pyc file is for your windmill install, e.g. <code>'c:\\dev\\windmill\\head\\windmill\\__init__.pyc' </code>
+This will let you know where the __init__.pyc file is for your windmill install, e.g. 
+<code>    'c:\\dev\\windmill\\head\\windmill\\__init__.pyc' </code>
 
 <b> Q: </b> How do I pass variables in to my Python tests?
 <b> A: </b> This turns out to be a very common need for dynamic tests that login to a service or need to be configurable for different test runners or configurations. If you are using Python tests, there is a very easy way to accomplish this task and it is documented in [[Building Tests]]
