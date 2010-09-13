@@ -1,0 +1,54 @@
+There are two steps in order to run in SSL mode. Once you have done these, simply add "ssl" as a command line argument when running tests, e.g. instead of
+  <code>$ windmill firefox testh1.test_account.py http://sandbox-freebase.com</code>
+execute
+  <code>$ windmill firefox testh1.test_account.py http://sandbox-freebase.com ssl</code>
+
+
+h1. Install PyOpenSSL
+
+* From a prompt, 
+  <code>$ easy_install pyopenssl</code>
+
+h1. Install Windmill's Certificate Authority
+
+For IE and Safari on Mac and Windows you'll need to install Windmill's Certificate Authority on to the system.
+
+h2. Installing CA on Windows
+
+* Navigate to the "master.crt":http://github.com/windmill/windmill/raw/master/windmill/server/sslcerts/master.crt, then double click the cert file.
+
+<img src="http://www.getwindmill.com/images/step1.png" /> 
+
+* Click 'Install Certificate...', to start installing.
+
+<img src="http://www.getwindmill.com/images/step2.png" /> 
+
+* Click 'Next >', on the wizard.
+
+<img src="http://www.getwindmill.com/images/step3.png" /> 
+
+* Click 'Next >', again.
+
+<img src="http://www.getwindmill.com/images/step4.png" /> 
+
+* Click 'Finish'.
+
+<img src="http://www.getwindmill.com/images/step5.png" /> 
+
+* Click 'OK'.
+
+<img src="http://www.getwindmill.com/images/step6.png" /> 
+
+All Done!
+
+h2. Installing CA on Mac OS X
+
+* Open /Applications/Utilities/Keychain Access.app
+
+<img src="http://trac.getwindmill.com/screen1.png" /> 
+
+* Click on Certificates.
+
+<img src="http://trac.getwindmill.com/screen2.png" />
+
+* Drag the "master.crt":http://github.com/windmill/windmill/raw/master/windmill/server/sslcerts/master.crt from a Finder window in to the list of certificates. You will be prompted for your password. All done!
