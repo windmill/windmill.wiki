@@ -17,7 +17,7 @@ def test():
     client.radio(id=u'endMeridianPM')
     client.select(id=u'eventStatus', option=u'Tentative')
     client.type(text=u'A description for the properties test', id=u'noteDescription')
-    if client.execJS(js='1 == 0'):
+    if client.execJS(js='1 == 0')['output']:
         pass
 </code></pre>
 
