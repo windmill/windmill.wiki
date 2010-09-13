@@ -1,6 +1,6 @@
 h2. I moved my firefox install to a different location
 
-In your [http://trac.getwindmill.com/wiki/PreferencesFile prefs.py] you need to specify the place where we can find your binary, and the place where we can find the profile you would like to base your new profiles off of.
+In your [[Preferences File]] you need to specify the place where we can find your binary, and the place where we can find the profile you would like to base your new profiles off of.
 
 <pre><code>MOZILLA_BINARY='path/to/firefox.exe'
 MOZILLA_DEFAULT_PROFILE='path/to/firefox/profiles'
@@ -64,13 +64,12 @@ Now give it a try by either building your assertion in the IDE.
 
 h1. wxWindmill
 
-This tool is a contrib application allowing you to control the Windmill Service with a graphical user interface. Currently the only way to get your hands on wxWindmill is by [http://trac.getwindmill.com/wiki/installation#InstallingWindmillFromSource installing from source]. In the near future we plan to have this be the launched application for the Windmill binaries.
+This tool is a contrib application allowing you to control the Windmill Service with a graphical user interface. Currently the only way to get your hands on wxWindmill is by [[Installing]] from source. In the near future we plan to have this be the launched application for the Windmill binaries.
 
 h2. Install
 
- * [[Installing]]
+ * [[Installing]] from source
  * Install wxPython (Windows doesn't require sudo)
-
 <code>sudo easy_install wxPython</code>
  * Install wxWindmill
 <code>
