@@ -132,9 +132,3 @@ If you want to use this function and start the firefox browser;
 
 <pre><code>In [3]: start_firefox()</code></pre>
 
-<ul>
-<li><a href="http://www.crowleyautotransport.com/">car transport</a></li>
-<li><a href="http://www.carshippingone.com/">car transportation</a></li>
-<li><a href="http://www.mikemiro.com/">electro house</a></li>
-<li><a href="http://www.visiblexposure.com/">search engine marketing</a></li>
-</ul>
