@@ -2,8 +2,6 @@ h3. Welcome to the new home of Windmill Documentation!
 
 Hopefully the documentation answers your questions, if not feel free  to join us on freenode in #windmill, or use the "mailing lists":http://www.getwindmill.com/documentation/mailing-lists.
 
-<a href="http://otimizacao-de-websites.com" rel="dofollow">seo</a> <a href="http://desentupidorasanehidro.com.br" rel="dofollow">sane desentupidora</a> <a href="http://www.graficavendahoje.com.br" rel="dofollow">grafica</a> <a href="http://www.etil.com.br" rel="dofollow">iluminação</a> <a href="http://asacompanhantessp.com.br" rel="dofollow">acompanhantes</a> <a href="http://pactotransportes.com.br" rel="dofollow"> pacto transportadora</a> <a href="http://www.mtksistemas.com.br" rel="dofollow">mtk relogio de ponto</a> <a href="http://www.dentistaespecialista.com.br" rel="dofollow">dr. dentista</a>
-
 <b>A great place to start is</b>: [[Getting Started]]
 <b>Our bugs/issues are now fully hosted</b>: "here on GitHub":http://github.com/windmill/windmill/issues.
 <b>Flash/Flex Testing has moved:</b>: "Flex-Pilot":http://github.com/mde/flex-pilot.
