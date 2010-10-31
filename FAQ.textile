@@ -142,3 +142,6 @@ method in windmill/server/proxy.py (this is for the master branch)
 <code>
 import base64
 headers['Authorization']="Basic "+base64.b64encode("yourUsername:yourPassword")</code></pre>
+
+<b> Q: </b> Can I simulate "Browse for a file" click?</b>
+<b> A: No. It's a javascript browser restriction.</b> 
