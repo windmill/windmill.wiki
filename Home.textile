@@ -5,5 +5,3 @@ Hopefully the documentation answers your questions, if not feel free  to join us
 [[Getting Started]]
 <b>Our bugs/issues are now fully hosted </b>: "here on GitHub":http://github.com/windmill/windmill/issues.
 <b>Flash/Flex Testing has moved:</b>: "Flex-Pilot":http://github.com/mde/flex-pilot.
-<a href="http://echealthinsurance.com/">Health Insurance Quotes</a>
-<a href="http://ecautoinsurance.com/">Auto Insurance Quotes</a>
