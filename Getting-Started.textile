@@ -10,7 +10,7 @@ First, let's look at the windmill command line usage output.
     windmill [-cdelptmxs] action [optionh1. value] [firefox|ie|safari] [http://www.example.com]
 
 Available Actions:
-    shell         Enter the windmilll shell environment (modified python shell). 
+    shell         Enter the windmill shell environment (modified python shell). 
                   Uses ipython if installed. Exit using ^d
     run_service   Run the windmill service in foreground. Kill using ^c.
 
