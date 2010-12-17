@@ -33,7 +33,7 @@ sudo python ez_setup.py</code></pre>
 
  * If you need SSL (https://) support
 <pre><code>sudo apt-get install python-dev
-sudo apt-get install python-pyopenssl</code></pre>
+sudo apt-get install python-openssl</code></pre>
 
  * Install simplejson from http://pypi.python.org/pypi/simplejson/. For Debian/Ubuntu, use 
 <code>sudo apt-get install python-simplejson</code>
