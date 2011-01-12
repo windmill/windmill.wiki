@@ -140,7 +140,7 @@ This returns all of the available methods in the controller and its objects.
 
 h3. Adding your own assertion
 
-See [http://trac.getwindmill.com/wiki/advanced#Extensions The Advanced Usage Section]
+See [http://trac.getwindmill.com/wiki/advanced#Extensions The Advanced Usage Section] <a href="http://www.inpresso.com.br/loja"> Cartão de Visita</a><a href="http://www.metodoganhar.com">Bingo</a>
 
 h2. Variable Registry
 
