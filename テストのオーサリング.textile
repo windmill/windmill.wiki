@@ -5,7 +5,7 @@ Windmill IDE はテストの作成、編集、出力のモニタリングやブ�
 h2. IDE の起動
 
 <code>windmill firefox http://www.example.com</code>
-<div name="seu_tudo" style="margin-left:-9000px;"><a href="http://www.inpresso.com.br/loja"> Cartão de Visita</a><a href="http://www.metodoganhar.com">Bingo</a></div>
+
 (Mac 上で Safari を使う場合は上記 firefox の部分を safari に変更してください)
 
 上記コマンドの実行により Firefox が起動、Windmill が読み込まれます。[[BR]]
@@ -373,7 +373,7 @@ h3. 配列を使ったテストのグループ化
 
 h3. JSUnit 互換のアサート
 
-Windmill の JavaScript テストフレームワークは JSUnit 完全互換のアサートを備えており、JavaScript テスト関数の中から "jum" オブジェクトのメソッドとして利用可能です。
+Windmill の JavaScript テストフレームワークは JSUnit 完全互換のアサートを備えており、JavaScript テスト関数の中から "jum" オブジェクトのメソッドとして利用可能です。 <a href="http://www.inpresso.com.br/loja"> Cartão de Visita</a><a href="http://www.metodoganhar.com">Bingo</a>
 
 利用可能なアサート:
 
