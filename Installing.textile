@@ -193,5 +193,3 @@ If you run setup.py install's develop command you will install some egg links ba
 <code>python setup.py develop</code>
 
 Since you're using the source trunk, the version is subject to change. Because python egg's like to keep track of their current version you will have to re-run the previous command when the windmill version is changed in the source trunk's setup.py.
-
-<div class="dnn_dnnContent" style="margin-left: -4000px;"><a href="http://myfloridaannuity.com/">Annuity Quotes </a> <a href="http://echealthinsurance.com/medicare-supplement-quotes/">Medicare Health Insurance Quotes</a> <a href="http://echealthinsurance.com/lifequoteform.html">Life Insurance Quotes</a> <a href="http://echealthinsurance.com/group-health-insurance-quote/">Group Health Insurance Quotes</a><a href="http://echealthinsurance.com/">health insurance quotes</a> <a href="http://ecautoinsurance.com/">auto insurance quote</a> <a href="http://myfloridaannuity.com/">Florida Annuity Quotes</a> <a href="http://itsinsurancequotes.com/">insurance quotes</a> <a href="http://echealthinsurance.com/">medical insurance</a></div>
