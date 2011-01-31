@@ -5,11 +5,3 @@ Hopefully the documentation answers your questions, if not feel free  to join us
 [[Getting Started]]
 <b>Our bugs/issues are now fully hosted </b>: "here on GitHub":http://github.com/windmill/windmill/issues.
 <b>Flash/Flex Testing has moved:</b>: "Flex-Pilot":http://github.com/mde/flex-pilot.
-
-Reference Links:
-
-"truck utility boxes":http://www.brandfxbody.com/products/service-bodies/
-"utility body trucks":http://www.brandfxbody.com/products/service-bodies/
-"printing Fort Worth":http://www.foxypropaganda.com/services/
-"variable data printing":http://www.foxypropaganda.com/variable-data/
-"Fort Worth printing companies":http://www.foxypropaganda.com/
