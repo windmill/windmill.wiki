@@ -43,7 +43,7 @@ sudo apt-get install python-openssl</code></pre>
 <code>sudo easy_install windmill</code>
 
 Note, if this doesn't get you the latest version, or if there's a specific earlier version you want, 
-<code>sudo easy_install -U windmill==1.3  #or whatever version you want. </code>
+<code>sudo easy_install -U windmill==1.4  #or whatever version you want. </code>
 
 
 <b>Run</b>
@@ -88,7 +88,7 @@ C:\Python25\Scripts\</code></pre>
 <code>easy_install windmill</code>
 
 Note, if this doesn't get you the latest version, or if there's a specific earlier version you want, 
-<code>easy_install -U windmill==1.3  #or whatever version you want.</code>
+<code>easy_install -U windmill==1.4  #or whatever version you want.</code>
 
 <b>Run</b>
 <code>windmill shell {browser: ie || firefox} http://www.google.com</code>
