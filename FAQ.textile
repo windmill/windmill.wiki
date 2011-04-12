@@ -2,7 +2,7 @@
 <b> A: </b> Windmill uses code that lives in the content space of the browser, which means we can't recognize that you are navigating using the address bar. To accomplish this task, create a new action in the IDE using the method 'open', playing that action will take you to the new site you desire, will include the action in your test, and will let the server know what you are doing so that we can make the appropriate changes for the new domain you are now testing against.
 
 <b> Q: </b> Why does Windmill break when I navigate to an URL that starts with https:// ?
-<b> A: </b> You need to run windmill with the "ssl" flag, this will enable windmill's ssl support. See the [wiki:SSL] page for details on how to get SSL working on various platforms.
+<b> A: </b> You need to run windmill with the "ssl" flag, this will enable windmill's ssl support. See the [[SSL-Support]] page for details on how to get SSL working on various platforms.
 
 <b> Q: </b> How can I find out if I'm running Windmill branch or head?
 <b> A: </b> Do the following: 
