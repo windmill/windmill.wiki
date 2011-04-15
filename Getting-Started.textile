@@ -7,7 +7,7 @@ h2.  Command Line Utility
 First, let's look at the windmill command line usage output.
 
 <pre><code>windmill web test automation system.
-    windmill [-cdelptmxs] action [optionh1. value] [firefox|ie|safari] [http://www.example.com]
+    windmill [-cdelptmxs] action [option=value] [firefox|ie|safari] [http://www.example.com]
 
 Available Actions:
     shell         Enter the windmill shell environment (modified python shell). 
@@ -20,20 +20,20 @@ Available Options:
     -c, continueonfailure :: Keep the browser running tests after failure. Defaults to False
     -d, debug :: Turn on debugging.
     -e, exit :: Exit after all tests have run. Defaults to False
-    extensionsh1.  :: The directory containing any windmill javascript extensions.
+    extensions=FOLDER.  :: The directory containing any windmill javascript extensions.
     firebug :: Install Full Firebug. Firefox only!
-    jsdirh1.  :: JavaScript Test Framework : 
+    jsdir=FOLDER.  :: JavaScript Test Framework : 
         Root directory of JavaScript tests.
-    jsfilterh1.  :: JavaScript Test Framework : 
+    jsfilter=FILTER.  :: JavaScript Test Framework : 
         Filter tests, example; ns:test_login,tests:test_user.
-    jsphaseh1.  :: JavaScript Test Framework : 
+    jsphase=PHASE.  :: JavaScript Test Framework : 
         Specify the phases the framework should run example; setup,test,teardown
-    -l, loadtesth1.  :: Run the given test file/dir
-    loglevelh1.  :: Log level command, sets the global logging level.
+    -l, loadtest=FILE_OR_FOLDER.  :: Run the given test file/dir
+    loglevel=LEVEL.  :: Log level command, sets the global logging level.
     nocompress :: Do not compress windmill javascript files. Defaults to False
     -p, pdb :: Enable pdb debugging when running python tests. Defaults to False
-    porth1.  :: Set port for windmill to run. Default is 4444.
-    -t, testh1.  :: Run the given test file/dir
+    port=PORT_NUMBER.  :: Set port for windmill to run. Default is 4444.
+    -t, test=FILE_OR_FOLDER.  :: Run the given test file/dir
     ssl :: Enable SSL support.
     chrome :: Start the Chrome browser. Windows Only. Defaults to False
     -m, firefox :: Start the firefox browser. Defaults to False
