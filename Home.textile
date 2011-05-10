@@ -5,7 +5,3 @@ Hopefully the documentation answers your questions, if not feel free  to join us
 [[Getting Started]]
 <b>Our bugs/issues are now fully hosted </b>: "here on GitHub":http://github.com/windmill/windmill/issues.
 <b>Flash/Flex Testing has moved:</b>: "Flex-Pilot":http://github.com/mde/flex-pilot.
-
-"essay writing service":http://essaywritingservices.org/index.php
-
-
