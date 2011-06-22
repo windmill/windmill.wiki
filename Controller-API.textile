@@ -56,7 +56,7 @@ oves a DOM element on the page by a specified offset. Format; (number of x pixel
 | waits.forElement |  ''timeout'' |  Waits for a DOM element to exist, or times out |
 | waits.forElementProperty |  ''locator", "option" |  Waits for both access to the node, and the property. "option" is a pipe delimited string ie. attribute, value, optional timeout, attribute, value, timeout  |
 | waits.forPageLoad |  ''timeout'' |  Waits for a new page to load in the testing window |
-| waits.forJS |  ''js'' |  Waits for the result of the eval'd string of !JavaScript code to return true |
+| waits.forJS |  ''js'' |  Waits for the result of the eval'd string of !JavaScript code to return true. If you need to interact with variables then access them via ''_w.''. ex. _w.pageYOffset == 0 |
 | waits.forNotTitle |  "title", ''timeout'' |  Waits for the testing window to NOT have the provided title. |
 | scroll |  "coords'' | how many pixels would you like to scroll: x, y |
 | storeVarFromJS |  "options'' | options is a pipe delimited string with two parts,  example string: 'test -pipe- window.location.href', this will store a variable named {$test} with the testing windows url |
