@@ -5,3 +5,5 @@ Hopefully the documentation answers your questions, if not feel free  to join us
 [[Getting Started]]
 <b>Our bugs/issues are now fully hosted </b>: "here on GitHub":http://github.com/windmill/windmill/issues.
 <b>Flash/Flex Testing has moved:</b>: "Flex-Pilot":http://github.com/mde/flex-pilot.
+<br><br>
+And for the rest of the pages, <a href="https://github.com/windmill/windmill/wiki/_pages">goto the index</a>.
