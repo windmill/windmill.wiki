@@ -44,7 +44,7 @@ Load Tests: ex. <code> windmill firefox loadtest=/path/to/tests/ http://www.exam
 
 h3. Organizing Tests
 
-When you're using multiple directories/modules to run tests those directories/modules need to begin with "test". Those directories also need to include a file named \_\_init\_\_.py. This file can be empty.
+When you're using multiple directories/modules to run tests those directories/modules need to begin with "test". Those directories also need to include a file named <notextile>__init__.py</notextile>. This file can be empty.
 
 <code>touch __init__.py</code>
 
