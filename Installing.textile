@@ -29,7 +29,7 @@ h3. Pre Reqs
  * Install python and setuptools
 <pre><code>sudo apt-get install python2.5
 wget http://peak.telecommunity.com/dist/ez_setup.py
-sudo python ez_setup.py
+sudo python ez_setup.py windmill
 sudo apt-get install python-setuptools</code></pre>
 
  * If you need SSL (https://) support
