@@ -321,9 +321,9 @@ Limiting to a specific test or phase can also be done when running tests from th
 
 <code> windmill firefox http://yourdomain.com jsdir=./js/test/dir jsfilter=ns:test_fleegixXhr jsphase=setup </code>
 
-h3. Testing code which aguments native objects
+h3. Testing code which augments native objects
 
-If your code aguments native objects (`String`, `Number`, etc.) you will have to change the way your scripts are loaded by Windmill - from using browser's `eval()` function to script-tag insertion method.
+If your code augments native objects (`String`, `Number`, etc.) you will have to change the way your scripts are loaded by Windmill - from using browser's `eval()` function to script-tag insertion method.
 
 You can do that from command line with `scriptappend` flag:
 
